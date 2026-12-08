@@ -1,0 +1,108 @@
+{
+ "topic": "14 - Scope, Namespace and Name Binding",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "x = 'global'\ndef f():\n    x = 'local'\n    return x\n\nprint(f(), x)",
+   "options": [
+    "local local",
+    "global global",
+    "local global",
+    "global local"
+   ],
+   "answer": 2,
+   "explain": "Assignment inside a function creates a new local name; the global is untouched."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "count = 0\ndef inc():\n    global count\n    count += 1\n\ninc(); inc()\nprint(count)",
+   "options": [
+    "UnboundLocalError",
+    "None",
+    "0",
+    "2"
+   ],
+   "answer": 3,
+   "explain": "`global` lets the function rebind the module-level name."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def outer():\n    n = 0\n    def inner():\n        nonlocal n\n        n += 1\n        return n\n    return inner\n\nc = outer()\nprint(c(), c(), c())",
+   "options": [
+    "1 2 3",
+    "1 1 1",
+    "0 1 2",
+    "3 2 1"
+   ],
+   "answer": 0,
+   "explain": "A closure remembers `n`; `nonlocal` allows rebinding it."
+  },
+  {
+   "kind": "concept",
+   "q": "What does LEGB stand for?",
+   "options": [
+    "Loop, Exception, Global, Block",
+    "Local, Enclosing, Global, Built-in",
+    "Last, Early, Global, Base",
+    "Local, External, General, Basic"
+   ],
+   "answer": 1,
+   "explain": "Python looks names up in this order: Local, Enclosing function, Global, Built-in."
+  },
+  {
+   "kind": "output",
+   "q": "What happens here?",
+   "code": "x = 10\ndef f():\n    try:\n        x += 1\n    except UnboundLocalError:\n        return 'UnboundLocalError'\n\nprint(f())",
+   "options": [
+    "11",
+    "10",
+    "UnboundLocalError",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "Assigning to `x` anywhere in the function makes it local for the entire function, so reading it first fails."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])",
+   "options": [
+    "[3, 3, 3]",
+    "2] 2, [2,",
+    "[0, 1, 2]",
+    "[2, 2, 2]"
+   ],
+   "answer": 3,
+   "explain": "Closures capture the *variable*, not its value (late binding); all see the final `i` = 2. Fix with `lambda i=i: i`."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "def f():\n    return len('abc')\nlen = lambda s: 99\nprint(f())",
+   "options": [
+    "99",
+    "3",
+    "TypeError",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "Global names shadow built-ins: the global `len` is found before the built-in one."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the problem?",
+   "code": "def total():\n    result = result + 1\n    return result\n\ntotal()",
+   "options": [
+    "Nothing",
+    "result is local but used before assignment",
+    "result must be global",
+    "def needs return type"
+   ],
+   "answer": 1,
+   "explain": "`result + 1` reads a local that has no value yet: UnboundLocalError."
+  }
+ ]
+}

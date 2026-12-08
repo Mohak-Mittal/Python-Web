@@ -1,0 +1,108 @@
+{
+ "topic": "18 - Exception Handling",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "try:\n    print(int('x'))\nexcept ValueError:\n    print('bad')\nelse:\n    print('good')\nfinally:\n    print('done')",
+   "options": [
+    "bad\ngood\ndone",
+    "good\ndone",
+    "bad\ndone",
+    "done\nbad"
+   ],
+   "answer": 2,
+   "explain": "`else` runs only when no exception occurred; `finally` always runs."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "def f():\n    try:\n        return 'try'\n    finally:\n        print('cleanup')\n\nprint(f())",
+   "options": [
+    "try",
+    "None",
+    "try\ncleanup",
+    "cleanup\ntry"
+   ],
+   "answer": 3,
+   "explain": "`finally` runs before the function actually returns."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "try:\n    {}['k']\nexcept (KeyError, IndexError) as e:\n    print(type(e).__name__, e)",
+   "options": [
+    "KeyError 'k'",
+    "KeyError k",
+    "IndexError 'k'",
+    "'k' KeyError"
+   ],
+   "answer": 0,
+   "explain": "`str()` of a KeyError shows the key with its repr, so quotes appear."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "class AppError(Exception):\n    pass\n\ntry:\n    raise AppError('boom')\nexcept Exception as e:\n    print(isinstance(e, AppError), e.args)",
+   "options": [
+    "('boom',) True",
+    "True ('boom',)",
+    "False ()",
+    "True boom"
+   ],
+   "answer": 1,
+   "explain": "Custom exceptions subclass Exception; `args` holds the arguments as a tuple."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "try:\n    try:\n        1 / 0\n    except ZeroDivisionError as e:\n        raise ValueError('wrapped') from e\nexcept ValueError as e:\n    print(type(e.__cause__).__name__)",
+   "options": [
+    "ValueError",
+    "None",
+    "ZeroDivisionError",
+    "SyntaxError"
+   ],
+   "answer": 2,
+   "explain": "`raise ... from e` sets `__cause__`, preserving the original error."
+  },
+  {
+   "kind": "concept",
+   "q": "Why is a bare `except:` usually a bad idea?",
+   "options": [
+    "It runs slower",
+    "It can't use else",
+    "It is a syntax error",
+    "It also catches KeyboardInterrupt/SystemExit and hides bugs"
+   ],
+   "answer": 3,
+   "explain": "Catch specific exceptions (or at least `except Exception`)."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "def check(x):\n    assert x > 0, 'must be positive'\n    return x\n\ntry:\n    check(-1)\nexcept AssertionError as e:\n    print('AssertionError:', e)",
+   "options": [
+    "AssertionError: must be positive",
+    "AssertionError: -1",
+    "-1",
+    "positive be must AssertionError:"
+   ],
+   "answer": 0,
+   "explain": "`assert cond, message` raises AssertionError with the message when cond is false."
+  },
+  {
+   "kind": "bug",
+   "q": "What is wrong with this handler order?",
+   "code": "try:\n    risky()\nexcept Exception:\n    handle_any()\nexcept ValueError:\n    handle_value()",
+   "options": [
+    "Nothing",
+    "ValueError is never reached because Exception catches it first",
+    "except can't be repeated",
+    "risky must return"
+   ],
+   "answer": 1,
+   "explain": "Put the most specific handlers first; subclasses after a parent class are unreachable."
+  }
+ ]
+}

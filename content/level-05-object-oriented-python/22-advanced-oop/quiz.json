@@ -1,0 +1,107 @@
+{
+ "topic": "22 - Advanced OOP",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class A:\n    def __init__(self):\n        self.__secret = 1\n\nprint(hasattr(A(), '__secret'), hasattr(A(), '_A__secret'))",
+   "options": [
+    "True True",
+    "True False",
+    "False True",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "Double-underscore names are mangled to `_ClassName__name`; it's a guard against accidents, not real privacy."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "class T:\n    def __init__(self): self._c = 0\n    @property\n    def c(self): return self._c\n    @c.setter\n    def c(self, v):\n        if v < 0: raise ValueError('neg')\n        self._c = v\n\nt = T(); t.c = 5\ntry:\n    t.c = -1\nexcept ValueError:\n    print('rejected', t.c)",
+   "options": [
+    "5",
+    "5 rejected",
+    "rejected -1",
+    "rejected 5"
+   ],
+   "answer": 3,
+   "explain": "The setter validates the assignment, leaving the old value in place."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Base:\n    def hello(self): return 'base'\nclass A(Base): pass\nclass B(Base):\n    def hello(self): return 'B'\nclass C(A, B): pass\nprint(C().hello())",
+   "options": [
+    "B",
+    "base",
+    "AttributeError",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "MRO is C, A, B, Base: A has no `hello`, so B's version is found before Base's."
+  },
+  {
+   "kind": "concept",
+   "q": "What does an abstract method force subclasses to do?",
+   "options": [
+    "Nothing",
+    "Override it before the class can be instantiated",
+    "Call it from __init__",
+    "Make it private"
+   ],
+   "answer": 1,
+   "explain": "Instantiating a class with unimplemented abstract methods raises TypeError."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "class P:\n    pass\np = P()\nsetattr(p, 'x', 7)\nprint(getattr(p, 'x'), getattr(p, 'y', 'none'), p.__dict__)",
+   "options": [
+    "7 None {}",
+    "7 none {}",
+    "7 none {'x': 7}",
+    "7} {'x': none 7"
+   ],
+   "answer": 2,
+   "explain": "Instance attributes live in `__dict__`; `getattr` takes a default."
+  },
+  {
+   "kind": "concept",
+   "q": "What does 'composition over inheritance' suggest?",
+   "options": [
+    "Always use multiple inheritance",
+    "Inherit from object",
+    "Never use classes",
+    "Build objects by holding other objects (has-a) instead of deep is-a hierarchies"
+   ],
+   "answer": 3,
+   "explain": "Composition is more flexible and avoids fragile hierarchies."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class A:\n    def __eq__(self, other): return True\n\na, b = A(), A()\nprint(a == b, a is b, a != b)",
+   "options": [
+    "True False False",
+    "True True False",
+    "False False True",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "`==` uses __eq__; `is` is identity; `!=` falls back to the inverse of __eq__."
+  },
+  {
+   "kind": "bug",
+   "q": "Why does this raise AttributeError?",
+   "code": "class A:\n    pass\nprint(A().missing)",
+   "options": [
+    "Classes can't have attributes",
+    "Attribute lookup fails on the instance, then the class, then parents",
+    "A needs __init__",
+    "missing is reserved"
+   ],
+   "answer": 1,
+   "explain": "Lookup order: instance, class, base classes; then `__getattr__` if defined; otherwise AttributeError."
+  }
+ ]
+}

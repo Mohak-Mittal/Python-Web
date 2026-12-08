@@ -1,0 +1,42 @@
+{
+ "n": 22,
+ "name": "Advanced OOP",
+ "title": "22 - Advanced OOP",
+ "intro": "The Python object model, attribute access, properties, abstract classes, protocols and design principles.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-python-object-model.md",
+    "02-everything-is-an-object.md",
+    "03-object-identity.md",
+    "04-object-equality.md",
+    "05-object-references.md",
+    "06-attribute-lookup.md",
+    "07-dict.md",
+    "08-getattr.md",
+    "09-setattr.md",
+    "10-delattr.md",
+    "11-hasattr.md",
+    "12-dynamic-attributes.md",
+    "13-dynamic-methods.md",
+    "14-properties.md",
+    "15-property.md",
+    "16-property-setters.md",
+    "17-property-deleters.md",
+    "18-private-naming.md",
+    "19-protected-naming.md",
+    "20-name-mangling.md",
+    "21-abstract-classes.md",
+    "22-abstract-methods.md",
+    "23-abc-module.md",
+    "24-interfaces.md",
+    "25-protocols.md",
+    "26-mixins.md",
+    "27-dependency-injection-concepts.md",
+    "28-solid-principles.md",
+    "29-composition-over-inheritance.md"
+   ]
+  }
+ ]
+}

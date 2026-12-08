@@ -1,0 +1,106 @@
+{
+ "topic": "29 - Type Hinting and Static Typing",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def double(x: int) -> int:\n    return x * 2\n\nprint(double('ab'))",
+   "options": [
+    "TypeError",
+    "abab",
+    "None",
+    "SyntaxError"
+   ],
+   "answer": 1,
+   "explain": "Python ignores hints at runtime; only a static checker would complain."
+  },
+  {
+   "kind": "concept",
+   "q": "Which tool checks type hints before the program runs?",
+   "options": [
+    "The Python interpreter",
+    "pip",
+    "mypy or pyright",
+    "pytest only"
+   ],
+   "answer": 2,
+   "explain": "These are static type checkers that analyse the source."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `int | None` mean?",
+   "options": [
+    "Bitwise OR of the values",
+    "Both an int and None",
+    "An int that must be 0",
+    "Either an int or None"
+   ],
+   "answer": 3,
+   "explain": "The `|` union syntax works in hints from Python 3.10."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from typing import get_args, get_origin\nt = dict[str, int]\nprint(get_origin(t).__name__, get_args(t))",
+   "options": [
+    "dict (<class 'str'>, <class 'int'>)",
+    "'int'>) <class 'str'>, (<class dict",
+    "dict2 (str, int)",
+    "None ()"
+   ],
+   "answer": 0,
+   "explain": "`get_origin` returns the container and `get_args` its parameters."
+  },
+  {
+   "kind": "concept",
+   "q": "What is a `Protocol` used for?",
+   "options": [
+    "Declaring constants",
+    "Describing the shape an object must have, without inheritance",
+    "Making network connections",
+    "Encrypting data"
+   ],
+   "answer": 1,
+   "explain": "That is structural typing: any class with the right methods qualifies."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "from typing import TypedDict\nclass M(TypedDict):\n    title: str\n    year: int\n\nm: M = {'title': 'Alien', 'year': 1979}\nprint(type(m).__name__, m['year'])",
+   "options": [
+    "TypedDict 1979",
+    "1979 dict",
+    "dict 1979",
+    "M 1979"
+   ],
+   "answer": 2,
+   "explain": "A TypedDict is a plain `dict` at runtime."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "type Pair = tuple[int, int]\nprint(Pair.__value__)",
+   "options": [
+    "Pair",
+    "(int, int)",
+    "int] tuple[int,",
+    "tuple[int, int]"
+   ],
+   "answer": 3,
+   "explain": "The 3.12 `type` statement creates a `TypeAliasType` holding the aliased type in `__value__`."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the problem?",
+   "code": "x: list[int] = []\nisinstance(x, list[int])",
+   "options": [
+    "isinstance can't check subscripted generics and raises TypeError",
+    "list can't hold ints",
+    "x needs a Protocol",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "Use `isinstance(x, list)` at runtime; the element type is only for checkers."
+  }
+ ]
+}

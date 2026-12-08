@@ -1,0 +1,17 @@
+{
+ "n": 6,
+ "name": "Advanced Language Features",
+ "fullName": "Level 06 - Advanced Language Features",
+ "emoji": "🔮",
+ "world": "Decorator Dojo",
+ "color": "#a78bfa",
+ "tagline": "Iterators, generators, decorators, context managers and type hints.",
+ "overview": "Master the features that make Python expressive: iterators, generators, decorators, context managers and type hints.",
+ "objectives": [
+  "Implement the iterator and generator protocols",
+  "Write and compose decorators",
+  "Build context managers",
+  "Annotate code with the full typing system"
+ ],
+ "prerequisites": "Completion of Level 05 - Object Oriented Python."
+}

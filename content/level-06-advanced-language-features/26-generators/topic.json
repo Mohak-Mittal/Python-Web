@@ -1,0 +1,29 @@
+{
+ "n": 26,
+ "name": "Generators",
+ "title": "26 - Generators",
+ "intro": "Generator functions, yield, yield from, generator methods and lazy pipelines.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-generator-functions.md",
+    "02-yield.md",
+    "03-yield-from.md",
+    "04-generator-objects.md",
+    "05-generator-expressions.md",
+    "06-generator-state.md",
+    "07-lazy-generation.md",
+    "08-generator-iteration.md",
+    "09-send.md",
+    "10-throw.md",
+    "11-close.md",
+    "12-generator-return-values.md",
+    "13-stopiteration-value.md",
+    "14-generator-delegation.md",
+    "15-generator-pipelines.md",
+    "16-generator-memory-efficiency.md"
+   ]
+  }
+ ]
+}

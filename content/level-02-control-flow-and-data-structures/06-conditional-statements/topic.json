@@ -1,0 +1,29 @@
+{
+ "n": 6,
+ "name": "Conditional Statements",
+ "title": "06 - Conditional Statements",
+ "intro": "Decision making with if statements, conditional expressions and structural pattern matching.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-if-statement.md",
+    "02-if-else.md",
+    "03-if-elif-else.md",
+    "04-nested-conditions.md",
+    "05-multiple-conditions.md",
+    "06-truth-value-testing.md",
+    "07-conditional-expressions.md",
+    "08-match-case.md",
+    "09-literal-patterns.md",
+    "10-capture-patterns.md",
+    "11-wildcard-patterns.md",
+    "12-or-patterns.md",
+    "13-sequence-patterns.md",
+    "14-mapping-patterns.md",
+    "15-class-patterns.md",
+    "16-guards.md"
+   ]
+  }
+ ]
+}

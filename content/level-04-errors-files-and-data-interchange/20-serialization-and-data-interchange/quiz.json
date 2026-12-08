@@ -1,0 +1,108 @@
+{
+ "topic": "20 - Serialization and Data Interchange",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import json\nprint(json.dumps({'a': [1, None, True], 'b': 'x'}))",
+   "options": [
+    "{\"a\": [1, null, true], \"b\": \"x\"}",
+    "{'a': [1, None, True], 'b': 'x'}",
+    "{\"a\": [1, None, True], \"b\": \"x\"}",
+    "\"x\"} \"b\": true], null, [1, {\"a\":"
+   ],
+   "answer": 0,
+   "explain": "JSON uses `null`, `true`, `false` and double-quoted strings."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import json\nd = json.loads('{\"n\": 1, \"ok\": false}')\nprint(d, type(d['ok']).__name__)",
+   "options": [
+    "bool False} 'ok': 1, {'n':",
+    "{'n': 1, 'ok': False} bool",
+    "{'n': 1, 'ok': 'false'} str",
+    "{\"n\": 1, \"ok\": false} dict"
+   ],
+   "answer": 1,
+   "explain": "`loads` parses JSON text into Python dict/list/str/int/bool/None."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import json\nprint(json.dumps({'b': 1, 'a': {'x': 2}}, indent=2, sort_keys=True))",
+   "options": [
+    "{\"a\": {\"x\": 2}, \"b\": 1}",
+    "{\n  \"b\": 1,\n  \"a\": {\n    \"x\": 2\n  }\n}",
+    "{\n  \"a\": {\n    \"x\": 2\n  },\n  \"b\": 1\n}",
+    "}\n  \"b\": 1\n  },\n    \"x\": 2\n  \"a\": {\n{"
+   ],
+   "answer": 2,
+   "explain": "`indent` pretty-prints and `sort_keys` orders keys alphabetically."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "import csv, io\nrows = list(csv.reader(io.StringIO('a,b\\n1,\"x,y\"\\n')))\nprint(rows)",
+   "options": [
+    "[['a,b'], ['1,\"x,y\"']]",
+    "'x,y']] ['1', 'b'], [['a',",
+    "[['a', 'b'], ['1', '\"x', 'y\"']]",
+    "[['a', 'b'], ['1', 'x,y']]"
+   ],
+   "answer": 3,
+   "explain": "The csv module respects quoting, so the comma inside quotes stays in one field."
+  },
+  {
+   "kind": "concept",
+   "q": "Why is `pickle.load` on untrusted data dangerous?",
+   "options": [
+    "It can execute arbitrary code while unpickling",
+    "It only supports ASCII",
+    "It deletes files",
+    "It is slow"
+   ],
+   "answer": 0,
+   "explain": "Never unpickle data from sources you don't trust; prefer JSON."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import json\ntry:\n    json.dumps({'s': {1, 2}})\nexcept TypeError as e:\n    print('TypeError')",
+   "options": [
+    "None",
+    "TypeError",
+    "{\"s\": [1, 2]}",
+    "{\"s\": \"{1, 2}\"}"
+   ],
+   "answer": 1,
+   "explain": "Sets aren't JSON serialisable; convert to a list first (or pass `default=`)."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import pickle\nobj = {'k': [1, 2, (3, 4)]}\nprint(pickle.loads(pickle.dumps(obj)) == obj)",
+   "options": [
+    "False",
+    "None",
+    "True",
+    "SyntaxError"
+   ],
+   "answer": 2,
+   "explain": "Pickle round-trips most Python objects, tuples included (JSON would turn tuples into lists)."
+  },
+  {
+   "kind": "bug",
+   "q": "Why does the round trip change the data?",
+   "code": "import json\nd = {1: 'one'}\nprint(json.loads(json.dumps(d)))   # {'1': 'one'}",
+   "options": [
+    "dumps sorts the keys",
+    "loads can't read ints",
+    "Nothing changed",
+    "JSON object keys are always strings"
+   ],
+   "answer": 3,
+   "explain": "JSON only has string keys, so integer keys become strings."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "topic": "05 - Input and Output",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print('a', 'b', sep='-', end='!')\nprint('c')",
+   "options": [
+    "a-b\nc",
+    "a-b!c",
+    "a b!\nc",
+    "a-b!\nc"
+   ],
+   "answer": 1,
+   "explain": "`end='!'` replaces the newline, so 'c' follows directly on the same line: a-b!c."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "name = 'Pip'\nprint(f'{name!r:>8}|')",
+   "options": [
+    "'Pip'   |",
+    "'Pip'|   ",
+    "   'Pip'|",
+    "     Pip|"
+   ],
+   "answer": 2,
+   "explain": "`!r` applies repr (adds quotes), then `:>8` right-aligns in width 8."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print(f'{3.14159:.2f} {42:05d} {1234567:,}')",
+   "options": [
+    "3.1 42 1234567",
+    "3.14159 42 1,234,567",
+    "1,234,567 00042 3.14",
+    "3.14 00042 1,234,567"
+   ],
+   "answer": 3,
+   "explain": "`.2f` rounds to two decimals, `05d` zero-pads to width 5, `,` adds thousands separators."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print(f'{10:b} {255:x} {0.25:.0%}')",
+   "options": [
+    "1010 ff 25%",
+    "25% ff 1010",
+    "10 255 0.25",
+    "1010 FF 0.25%"
+   ],
+   "answer": 0,
+   "explain": "`b` is binary, `x` is hex, `.0%` shows a percentage with no decimals."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `input()` always return?",
+   "options": [
+    "An int",
+    "A str",
+    "Whatever type the user typed",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "Everything the user types arrives as a string; convert it yourself."
+  },
+  {
+   "kind": "output",
+   "q": "What is the difference shown here?",
+   "code": "s = 'hi\\n'\nprint(str(s))\nprint(repr(s))",
+   "options": [
+    "hi\\n\n'hi\\n'",
+    "'hi\\n'\n\nhi",
+    "hi\n\n'hi\\n'",
+    "hi\n'hi\\n'"
+   ],
+   "answer": 2,
+   "explain": "`str()` is for people (the newline is a real newline); `repr()` is unambiguous and shows the escape."
+  },
+  {
+   "kind": "bug",
+   "q": "Why doesn't this show 'Total: 5' on one line?",
+   "code": "print('Total:')\nprint(5)",
+   "options": [
+    "print can't take ints",
+    "you need sep",
+    "5 must be a string",
+    "print always adds a newline"
+   ],
+   "answer": 3,
+   "explain": "Each `print` ends with a newline by default; use `print('Total:', 5)` or `end=''`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print('a', 'b', 'c', sep='')\nprint('x' 'y')",
+   "options": [
+    "abc\nxy",
+    "abc\nx\ny",
+    "abc\nx y",
+    "a b c\nxy"
+   ],
+   "answer": 0,
+   "explain": "`sep=''` joins with nothing; adjacent string literals are concatenated at compile time."
+  }
+ ]
+}

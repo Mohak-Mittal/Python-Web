@@ -1,0 +1,33 @@
+{
+ "n": 14,
+ "name": "Scope Namespace and Name Binding",
+ "title": "14 - Scope Namespace and Name Binding",
+ "intro": "Names, namespaces, the LEGB rule, name binding, closures and the global/nonlocal keywords.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-names-and-namespaces.md",
+    "02-local-scope.md",
+    "03-global-scope.md",
+    "04-enclosing-scope.md",
+    "05-built-in-scope.md",
+    "06-legb-rule.md",
+    "07-name-resolution.md",
+    "08-name-binding.md",
+    "09-early-binding.md",
+    "10-late-binding.md",
+    "11-variable-lifetime.md",
+    "12-global-keyword.md",
+    "13-nonlocal-keyword.md",
+    "14-variable-shadowing.md",
+    "15-scope-in-functions.md",
+    "16-scope-in-classes.md",
+    "17-scope-in-comprehensions.md",
+    "18-closures.md",
+    "19-free-variables.md",
+    "20-cell-variables.md"
+   ]
+  }
+ ]
+}

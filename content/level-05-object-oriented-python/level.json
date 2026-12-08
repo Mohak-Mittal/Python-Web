@@ -1,0 +1,17 @@
+{
+ "n": 5,
+ "name": "Object Oriented Python",
+ "fullName": "Level 05 - Object Oriented Python",
+ "emoji": "🏰",
+ "world": "Class Castle",
+ "color": "#f472b6",
+ "tagline": "Design with classes, inheritance, dunder methods and dataclasses.",
+ "overview": "Learn object-oriented Python from classes to the data model, plus dataclasses and enums.",
+ "objectives": [
+  "Build class hierarchies and understand MRO",
+  "Apply encapsulation, abstraction and polymorphism the Pythonic way",
+  "Implement dunder methods and operator overloading",
+  "Model data with dataclasses, named tuples and enums"
+ ],
+ "prerequisites": "Completion of Level 04 - Errors Files and Data Interchange."
+}

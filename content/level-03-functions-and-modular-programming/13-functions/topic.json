@@ -1,0 +1,49 @@
+{
+ "n": 13,
+ "name": "Functions",
+ "title": "13 - Functions",
+ "intro": "Defining and calling functions, argument kinds, annotations, first-class functions and lambdas.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-function-concepts.md",
+    "02-built-in-functions.md",
+    "03-user-defined-functions.md",
+    "04-function-definition.md",
+    "05-function-calling.md",
+    "06-parameters.md",
+    "07-arguments.md",
+    "08-positional-arguments.md",
+    "09-keyword-arguments.md",
+    "10-default-arguments.md",
+    "11-required-arguments.md",
+    "12-variable-length-arguments.md",
+    "13-args.md",
+    "14-kwargs.md",
+    "15-keyword-only-parameters.md",
+    "16-positional-only-parameters.md",
+    "17-parameter-ordering.md",
+    "18-return-statement.md",
+    "19-multiple-return-values.md",
+    "20-returning-none.md",
+    "21-docstrings.md",
+    "22-function-annotations.md",
+    "23-function-objects.md",
+    "24-first-class-functions.md",
+    "25-higher-order-functions.md",
+    "26-functions-as-arguments.md",
+    "27-functions-as-return-values.md",
+    "28-nested-functions.md",
+    "29-recursion.md",
+    "30-tail-recursion-concepts.md",
+    "31-lambda-functions.md",
+    "32-function-composition.md",
+    "33-function-introspection.md",
+    "34-function-attributes.md",
+    "35-function-signatures.md",
+    "36-inspect-signature.md"
+   ]
+  }
+ ]
+}

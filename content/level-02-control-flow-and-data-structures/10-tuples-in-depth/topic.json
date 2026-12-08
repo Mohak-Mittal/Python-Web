@@ -1,0 +1,40 @@
+{
+ "n": 10,
+ "name": "Tuples in Depth",
+ "title": "10 - Tuples in Depth",
+ "intro": "Tuples in depth: immutability, packing/unpacking, comparison and named tuples.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-tuple-creation.md",
+    "02-empty-tuples.md",
+    "03-single-element-tuples.md",
+    "04-tuple-indexing.md",
+    "05-tuple-slicing.md",
+    "06-tuple-packing.md",
+    "07-tuple-unpacking.md",
+    "08-extended-unpacking.md",
+    "09-nested-tuples.md",
+    "10-tuple-immutability.md",
+    "11-tuple-methods.md"
+   ]
+  },
+  {
+   "name": "Tuple Methods",
+   "notes": [
+    "tuple-methods/12-count.md",
+    "tuple-methods/13-index.md"
+   ]
+  },
+  {
+   "name": null,
+   "notes": [
+    "14-tuple-comparison.md",
+    "15-tuples-as-dictionary-keys.md",
+    "16-named-tuples.md",
+    "17-collections-namedtuple.md"
+   ]
+  }
+ ]
+}

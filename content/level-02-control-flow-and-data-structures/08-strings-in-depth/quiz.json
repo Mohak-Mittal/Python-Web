@@ -1,0 +1,108 @@
+{
+ "topic": "08 - Strings in Depth",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "s = 'python'\nprint(s[1:4], s[-2:], s[::-1])",
+   "options": [
+    "yth on nohtyp",
+    "pyt on nohtyp",
+    "yth no nohtyp",
+    "nohtyp on yth"
+   ],
+   "answer": 0,
+   "explain": "Slices include the start and exclude the end; step -1 reverses."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "s = 'Hello'\ns2 = s.upper()\nprint(s, s2)",
+   "options": [
+    "HELLO Hello",
+    "Hello HELLO",
+    "HELLO HELLO",
+    "Hello Hello"
+   ],
+   "answer": 1,
+   "explain": "Strings are immutable: methods return new strings and leave the original alone."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print('a,b,,c'.split(','), ' x  y '.split())",
+   "options": [
+    "['a', 'b', 'c'] ['x', 'y']",
+    "['a', 'b', '', 'c'] ['', 'x', '', 'y', '']",
+    "['a', 'b', '', 'c'] ['x', 'y']",
+    "'y'] ['x', 'c'] '', 'b', ['a',"
+   ],
+   "answer": 2,
+   "explain": "`split(',')` keeps empty pieces; `split()` with no argument splits on whitespace runs and drops empties."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "print('-'.join(['a', 'b', 'c']), 'ab' * 3)",
+   "options": [
+    "a-b-c ab3",
+    "ababab a-b-c",
+    "abc ababab",
+    "a-b-c ababab"
+   ],
+   "answer": 3,
+   "explain": "`join` glues items using the separator; `*` repeats a string."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print('banana'.count('an'), 'banana'.find('n'), 'banana'.find('x'))",
+   "options": [
+    "2 2 -1",
+    "2 2 0",
+    "1 1 -1",
+    "-1 2 2"
+   ],
+   "answer": 0,
+   "explain": "`count` is non-overlapping, `find` returns the first index or -1."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `s.strip()` do?",
+   "options": [
+    "Lowercases the string",
+    "Removes whitespace from both ends",
+    "Removes all spaces",
+    "Splits the string"
+   ],
+   "answer": 1,
+   "explain": "`strip` trims leading and trailing whitespace; use `replace` to remove spaces in the middle."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "s = '  hi  '\nprint(repr(s.strip()), repr(s.lstrip()))",
+   "options": [
+    "'hi' '  hi'",
+    "'  hi' 'hi'",
+    "'hi' 'hi  '",
+    "'  'hi 'hi'"
+   ],
+   "answer": 2,
+   "explain": "`lstrip` only removes from the left."
+  },
+  {
+   "kind": "bug",
+   "q": "Why does this raise an error?",
+   "code": "s = 'cat'\ns[0] = 'b'",
+   "options": [
+    "s is too short",
+    "[0] needs quotes",
+    "Strings can't be indexed",
+    "Strings are immutable so item assignment fails"
+   ],
+   "answer": 3,
+   "explain": "Build a new string instead: `'b' + s[1:]`."
+  }
+ ]
+}

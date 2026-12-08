@@ -1,0 +1,30 @@
+{
+ "n": 28,
+ "name": "Context Managers",
+ "title": "28 - Context Managers",
+ "intro": "The context-manager protocol, the with statement and the contextlib toolkit.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-context-manager-protocol.md",
+    "02-enter.md",
+    "03-exit.md",
+    "04-with-statement.md",
+    "05-multiple-context-managers.md",
+    "06-nested-context-managers.md",
+    "07-custom-context-managers.md",
+    "08-exception-handling-in-context-managers.md",
+    "09-resource-cleanup.md",
+    "10-contextlib.md",
+    "11-contextmanager.md",
+    "12-asynccontextmanager.md",
+    "13-exitstack.md",
+    "14-closing.md",
+    "15-nullcontext.md",
+    "16-redirect-stdout.md",
+    "17-redirect-stderr.md"
+   ]
+  }
+ ]
+}

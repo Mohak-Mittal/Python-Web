@@ -1,0 +1,107 @@
+{
+ "topic": "21 - OOP Fundamentals",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Dog:\n    sound = 'woof'\n    def __init__(self, name):\n        self.name = name\n\na, b = Dog('A'), Dog('B')\nDog.sound = 'bark'\nprint(a.sound, b.name)",
+   "options": [
+    "woof B",
+    "bark B",
+    "bark A",
+    "B bark"
+   ],
+   "answer": 1,
+   "explain": "`sound` is a class attribute shared by all instances; `name` belongs to each instance."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "class A:\n    def hi(self): return 'A'\nclass B(A):\n    def hi(self): return 'B+' + super().hi()\n\nprint(B().hi())",
+   "options": [
+    "B",
+    "None",
+    "B+A",
+    "A"
+   ],
+   "answer": 2,
+   "explain": "`super()` calls the parent's method, so overriding can extend instead of replace."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class A: pass\nclass B(A): pass\nb = B()\nprint(isinstance(b, A), issubclass(B, A), type(b) is A)",
+   "options": [
+    "True True True",
+    "False True False",
+    "False True True",
+    "True True False"
+   ],
+   "answer": 3,
+   "explain": "isinstance respects inheritance; `type(b) is A` is an exact-type test."
+  },
+  {
+   "kind": "concept",
+   "q": "What is `self`?",
+   "options": [
+    "The conventional name for the instance a method is called on",
+    "The class itself",
+    "A global",
+    "A keyword"
+   ],
+   "answer": 0,
+   "explain": "Python passes the instance automatically as the first argument; the name is just a convention."
+  },
+  {
+   "kind": "output",
+   "q": "What is the MRO output?",
+   "code": "class A: pass\nclass B(A): pass\nclass C(A): pass\nclass D(B, C): pass\nprint([k.__name__ for k in D.__mro__])",
+   "options": [
+    "['D', 'B', 'A', 'C', 'object']",
+    "['D', 'B', 'C', 'A', 'object']",
+    "['D', 'A', 'B', 'C', 'object']",
+    "'object'] 'A', 'C', 'B', ['D',"
+   ],
+   "answer": 1,
+   "explain": "C3 linearisation: children before parents, left to right."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Counter:\n    n = 0\n    def __init__(self):\n        Counter.n += 1\n\nCounter(); Counter()\nprint(Counter.n)",
+   "options": [
+    "1",
+    "None",
+    "2",
+    "0"
+   ],
+   "answer": 2,
+   "explain": "The class attribute is updated through the class name, shared by all instances."
+  },
+  {
+   "kind": "concept",
+   "q": "What does a `@classmethod` receive as its first argument?",
+   "options": [
+    "Nothing",
+    "The module",
+    "The instance",
+    "The class"
+   ],
+   "answer": 3,
+   "explain": "Conventionally named `cls`; useful for alternative constructors."
+  },
+  {
+   "kind": "bug",
+   "q": "Why does this raise TypeError?",
+   "code": "class P:\n    def hello():\n        return 'hi'\n\nP().hello()",
+   "options": [
+    "Instance methods automatically get self, but hello takes no parameters",
+    "P needs __init__",
+    "hello must be static",
+    "return can't be used"
+   ],
+   "answer": 0,
+   "explain": "Add `self`, or make it a `@staticmethod`."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "topic": "24 - Dataclasses and Structured Objects",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from dataclasses import dataclass\n@dataclass\nclass P:\n    x: int\n    y: int = 0\n\nprint(P(1), P(1) == P(1, 0))",
+   "options": [
+    "P(x=1, y=0) True",
+    "<P object> False",
+    "P(1, 0) True",
+    "True y=0) P(x=1,"
+   ],
+   "answer": 0,
+   "explain": "`@dataclass` generates `__init__`, `__repr__` and `__eq__` from the annotations."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "from dataclasses import dataclass, field\n@dataclass\nclass Box:\n    items: list = field(default_factory=list)\n\na, b = Box(), Box()\na.items.append(1)\nprint(b.items)",
+   "options": [
+    "SyntaxError",
+    "[]",
+    "[1]",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "`default_factory` makes a fresh list per instance."
+  },
+  {
+   "kind": "concept",
+   "q": "Why does `items: list = []` raise ValueError in a dataclass?",
+   "options": [
+    "Annotations are invalid",
+    "Lists aren't allowed",
+    "Mutable defaults would be shared; dataclasses force default_factory",
+    "items must be a tuple"
+   ],
+   "answer": 2,
+   "explain": "Dataclasses reject mutable defaults to prevent the shared-default trap."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from dataclasses import dataclass, replace, asdict\n@dataclass(frozen=True)\nclass P:\n    x: int\n\np = P(1)\nprint(replace(p, x=5), asdict(p))\ntry:\n    p.x = 9\nexcept Exception as e:\n    print(type(e).__name__)",
+   "options": [
+    "P(x=5) {'x': 1}\nTypeError",
+    "FrozenInstanceError\nP(x=5) {'x': 1}",
+    "P(x=1) {'x': 5}\nAttributeError",
+    "P(x=5) {'x': 1}\nFrozenInstanceError"
+   ],
+   "answer": 3,
+   "explain": "Frozen dataclasses block assignment with FrozenInstanceError; `replace` makes a modified copy."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "from enum import Enum\nclass Color(Enum):\n    RED = 1\n    GREEN = 2\n\nprint(Color.RED, Color(2).name, Color.RED.value, Color.RED is Color(1))",
+   "options": [
+    "Color.RED GREEN 1 True",
+    "RED GREEN 1 True",
+    "Color.RED 2 1 False",
+    "True 1 GREEN Color.RED"
+   ],
+   "answer": 0,
+   "explain": "Enum members are singletons with a `name` and `value`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from dataclasses import dataclass\n@dataclass\nclass R:\n    w: int\n    h: int\n    area: int = 0\n    def __post_init__(self):\n        self.area = self.w * self.h\n\nprint(R(3, 4).area)",
+   "options": [
+    "None",
+    "12",
+    "0",
+    "7"
+   ],
+   "answer": 1,
+   "explain": "`__post_init__` runs after the generated `__init__`, ideal for derived fields."
+  },
+  {
+   "kind": "concept",
+   "q": "Which is the best fit for a lightweight immutable record with named fields and tuple behaviour?",
+   "options": [
+    "A set",
+    "A plain dict",
+    "typing.NamedTuple",
+    "A global list"
+   ],
+   "answer": 2,
+   "explain": "NamedTuple gives immutability, attribute access and tuple unpacking."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "from dataclasses import dataclass\n@dataclass\nclass P:\n    x: int = 0\n    y: int",
+   "options": [
+    "dataclass needs frozen=True",
+    "int can't be annotated",
+    "Nothing",
+    "A field without a default can't follow one with a default"
+   ],
+   "answer": 3,
+   "explain": "Just like function parameters, defaults must come last (or use `kw_only=True`)."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "n": 24,
+ "name": "Dataclasses and Structured Objects",
+ "title": "24 - Dataclasses and Structured Objects",
+ "intro": "Dataclasses, named tuples, typed dictionaries and enums for modelling structured data.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-dataclasses-module.md",
+    "02-dataclass.md",
+    "03-dataclass-fields.md",
+    "04-dataclass-defaults.md",
+    "05-default-factory.md",
+    "06-frozen-dataclasses.md",
+    "07-mutable-dataclass-objects.md",
+    "08-field.md",
+    "09-post-init.md",
+    "10-dataclass-inheritance.md",
+    "11-slots-true.md",
+    "12-kw-only-true.md",
+    "13-initvar.md",
+    "14-asdict.md",
+    "15-astuple.md",
+    "16-replace.md",
+    "17-make-dataclass.md",
+    "18-named-tuples.md",
+    "19-typing-namedtuple.md",
+    "20-typing-typeddict.md",
+    "21-enum-module.md",
+    "22-enum.md",
+    "23-intenum.md",
+    "24-strenum.md",
+    "25-flag.md",
+    "26-intflag.md"
+   ]
+  }
+ ]
+}

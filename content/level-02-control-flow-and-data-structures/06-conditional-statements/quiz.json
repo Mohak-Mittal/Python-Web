@@ -1,0 +1,107 @@
+{
+ "topic": "06 - Conditional Statements",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "x = 15\nif x > 10:\n    print('big')\nelif x > 5:\n    print('medium')\nelse:\n    print('small')",
+   "options": [
+    "medium",
+    "big\nmedium",
+    "big",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "Only the first branch whose condition is true runs; the rest are skipped."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "age = 20\nprint('adult' if age >= 18 else 'minor')",
+   "options": [
+    "True",
+    "None",
+    "minor",
+    "adult"
+   ],
+   "answer": 3,
+   "explain": "A conditional expression picks one of two values."
+  },
+  {
+   "kind": "concept",
+   "q": "Which values are falsy in an `if` test?",
+   "options": [
+    "0, '', [], None",
+    "'0', 'False', [0]",
+    "-1 and 1",
+    "Only False"
+   ],
+   "answer": 0,
+   "explain": "Zero, empty containers/strings and None are falsy; non-empty things (even '0') are truthy."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def kind(v):\n    match v:\n        case 0:\n            return 'zero'\n        case [x, y]:\n            return f'pair {x},{y}'\n        case str():\n            return 'text'\n        case _:\n            return 'other'\n\nprint(kind([1, 2]), kind('hi'), kind(5))",
+   "options": [
+    "other text 1,2 pair",
+    "pair 1,2 text other",
+    "other text other",
+    "zero text other"
+   ],
+   "answer": 1,
+   "explain": "`case [x, y]` matches 2-item sequences and captures them; `str()` is a class pattern; `_` matches anything."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "x = 7\nresult = 'even' if x % 2 == 0 else 'odd'\nprint(result)",
+   "options": [
+    "even",
+    "7",
+    "odd",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "7 % 2 is 1, which is not 0, so the else value is used."
+  },
+  {
+   "kind": "concept",
+   "q": "What is `_` in a `match` statement's `case _:`?",
+   "options": [
+    "A syntax error",
+    "The previous result",
+    "A variable named underscore holding the value",
+    "The wildcard that matches anything without binding it"
+   ],
+   "answer": 3,
+   "explain": "`case _` is the catch-all default and doesn't bind a name."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "x = 4\nif x > 2 and x < 10 or x == 100:\n    print('yes')\nelse:\n    print('no')",
+   "options": [
+    "yes",
+    "no",
+    "True",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "`and` binds tighter than `or`; here 4 > 2 and 4 < 10 is already true."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "score = 80\nif score = 80:\n    print('perfect')",
+   "options": [
+    "print needs quotes",
+    "= is assignment; comparison needs ==",
+    "score must be a string",
+    "if can't compare ints"
+   ],
+   "answer": 1,
+   "explain": "Using `=` in a condition is a SyntaxError. Use `==` to compare."
+  }
+ ]
+}

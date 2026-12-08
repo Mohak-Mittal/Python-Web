@@ -1,0 +1,35 @@
+{
+ "n": 7,
+ "name": "Loops and Iteration",
+ "title": "07 - Loops and Iteration",
+ "intro": "Repetition and iteration: loops, loop control, iteration helpers and unpacking.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-for-loop.md",
+    "02-while-loop.md",
+    "03-nested-loops.md",
+    "04-infinite-loops.md",
+    "05-break.md",
+    "06-continue.md",
+    "07-pass.md",
+    "08-loop-else.md",
+    "09-range.md",
+    "10-iterating-strings.md",
+    "11-iterating-lists.md",
+    "12-iterating-tuples.md",
+    "13-iterating-dictionaries.md",
+    "14-iterating-sets.md",
+    "15-index-based-iteration.md",
+    "16-enumerate.md",
+    "17-zip.md",
+    "18-reversed.md",
+    "19-iter.md",
+    "20-next.md",
+    "21-iterable-unpacking.md",
+    "22-nested-unpacking.md"
+   ]
+  }
+ ]
+}

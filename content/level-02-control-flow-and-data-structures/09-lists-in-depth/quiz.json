@@ -1,0 +1,108 @@
+{
+ "topic": "09 - Lists in Depth",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+   "options": [
+    "[1, 2, 3]",
+    "[1, 2, 3, 4]",
+    "[4]",
+    "4] 3, 2, [1,"
+   ],
+   "answer": 1,
+   "explain": "`b = a` copies the reference, not the list. Use `a.copy()` or `a[:]` for a separate list."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "nums = [3, 1, 2]\nr = nums.sort()\nprint(r, nums)",
+   "options": [
+    "None [3, 1, 2]",
+    "3] 2, [1, None",
+    "None [1, 2, 3]",
+    "[1, 2, 3] [1, 2, 3]"
+   ],
+   "answer": 2,
+   "explain": "`list.sort()` sorts in place and returns None; use `sorted()` for a new list."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "x = [1, 2, 3, 4, 5]\nprint(x[1:4], x[::2], x[-1])",
+   "options": [
+    "[1, 2, 3] [1, 3, 5] 5",
+    "[2, 3, 4] [2, 4] 5",
+    "5 5] 3, [1, 4] 3, [2,",
+    "[2, 3, 4] [1, 3, 5] 5"
+   ],
+   "answer": 3,
+   "explain": "Slice 1:4 is indices 1-3; step 2 takes every other item."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "grid = [[0] * 2] * 2\ngrid[0][0] = 9\nprint(grid)",
+   "options": [
+    "[[9, 0], [9, 0]]",
+    "0]] [9, 0], [[9,",
+    "[[9, 0], [0, 0]]",
+    "[[9, 9], [0, 0]]"
+   ],
+   "answer": 0,
+   "explain": "`[[0]*2]*2` repeats the *same* inner list, so a change shows in both rows."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print([n * n for n in range(6) if n % 2 == 0])",
+   "options": [
+    "[0, 1, 4, 9, 16, 25]",
+    "[0, 4, 16]",
+    "[4, 16]",
+    "16] 4, [0,"
+   ],
+   "answer": 1,
+   "explain": "The comprehension squares only the even numbers."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "a = [1, 2]\na.extend([3, 4])\na.append([5])\nprint(a, len(a))",
+   "options": [
+    "[1, 2, [3, 4], [5]] 4",
+    "5 [5]] 4, 3, 2, [1,",
+    "[1, 2, 3, 4, [5]] 5",
+    "[1, 2, 3, 4, 5] 5"
+   ],
+   "answer": 2,
+   "explain": "`extend` adds each item; `append` adds its argument as one element."
+  },
+  {
+   "kind": "concept",
+   "q": "Which creates an independent copy of a list of lists (nested copy)?",
+   "options": [
+    "b = a[:]",
+    "b = a",
+    "b = a.copy()",
+    "b = copy.deepcopy(a)"
+   ],
+   "answer": 3,
+   "explain": "`copy`/slice make shallow copies: the inner lists are still shared. `deepcopy` copies them too."
+  },
+  {
+   "kind": "bug",
+   "q": "What goes wrong here?",
+   "code": "items = [1, 2, 3, 4]\nfor x in items:\n    if x % 2 == 0:\n        items.remove(x)",
+   "options": [
+    "Removing while looping skips elements",
+    "remove isn't a list method",
+    "x must be a string",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "Changing a list while iterating over it shifts positions. Iterate over a copy or build a new list."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "n": 3,
+ "name": "Data Types and Type Conversion",
+ "title": "03 - Data Types and Type Conversion",
+ "intro": "Python's built-in types, mutability, truthiness and how values are converted between types.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-python-data-types.md",
+    "02-mutable-data-types.md",
+    "03-immutable-data-types.md",
+    "04-int.md",
+    "05-float.md",
+    "06-complex.md",
+    "07-bool.md",
+    "08-str.md",
+    "09-list.md",
+    "10-tuple.md",
+    "11-range.md",
+    "12-dict.md",
+    "13-set.md",
+    "14-frozenset.md",
+    "15-bytes.md",
+    "16-bytearray.md",
+    "17-memoryview.md",
+    "18-nonetype.md",
+    "19-type.md",
+    "20-isinstance.md",
+    "21-implicit-type-conversion.md",
+    "22-explicit-type-conversion.md",
+    "23-type-casting.md",
+    "24-truthy-values.md",
+    "25-falsy-values.md",
+    "26-boolean-evaluation.md",
+    "27-type-hierarchy.md"
+   ]
+  }
+ ]
+}

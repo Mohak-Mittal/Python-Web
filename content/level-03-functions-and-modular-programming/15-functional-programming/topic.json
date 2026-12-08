@@ -1,0 +1,31 @@
+{
+ "n": 15,
+ "name": "Functional Programming",
+ "title": "15 - Functional Programming",
+ "intro": "Functional-style Python: purity, higher-order functions, map/filter/reduce and partial application.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-functional-programming-concepts.md",
+    "02-pure-functions.md",
+    "03-impure-functions.md",
+    "04-side-effects.md",
+    "05-immutability.md",
+    "06-referential-transparency.md",
+    "07-higher-order-functions.md",
+    "08-lambda.md",
+    "09-map.md",
+    "10-filter.md",
+    "11-reduce.md",
+    "12-functools-reduce.md",
+    "13-partial.md",
+    "14-partialmethod.md",
+    "15-function-composition.md",
+    "16-closures.md",
+    "17-lazy-evaluation.md",
+    "18-functional-collection-processing.md"
+   ]
+  }
+ ]
+}

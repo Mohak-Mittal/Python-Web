@@ -1,0 +1,108 @@
+{
+ "topic": "04 - Operators and Expressions",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print(2 ** 3 ** 2)",
+   "options": [
+    "512",
+    "64",
+    "36",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "`**` is right-associative: 3 ** 2 is 9, then 2 ** 9 is 512."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print(-7 // 2, -7 % 2)",
+   "options": [
+    "1 -4",
+    "-4 1",
+    "-3 -1",
+    "-4 -1"
+   ],
+   "answer": 1,
+   "explain": "Floor division rounds toward negative infinity, and `%` takes the sign of the divisor: -7 == 2*(-4) + 1."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "print(5 & 3, 5 | 3, 5 ^ 3)",
+   "options": [
+    "3 5 7",
+    "15 8 2",
+    "1 7 6",
+    "6 7 1"
+   ],
+   "answer": 2,
+   "explain": "Bits: 101 & 011 = 001, | = 111, ^ = 110."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "x = 5\nprint(1 < x < 10, not x == 5)",
+   "options": [
+    "False False",
+    "False True",
+    "True True",
+    "True False"
+   ],
+   "answer": 3,
+   "explain": "Chained comparisons mean (1 < x) and (x < 10). `not` applies to `x == 5`."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print(0 or 'default', 'a' and 'b', [] or None)",
+   "options": [
+    "default b None",
+    "0 a []",
+    "default a None",
+    "None b default"
+   ],
+   "answer": 0,
+   "explain": "`or` returns the first truthy operand (or the last), `and` returns the first falsy (or the last)."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `is` test?",
+   "options": [
+    "equal values",
+    "same object identity",
+    "same type",
+    "greater than"
+   ],
+   "answer": 1,
+   "explain": "`is` compares identity (are they the same object); `==` compares values."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)",
+   "options": [
+    "True True",
+    "False False",
+    "True False",
+    "False True"
+   ],
+   "answer": 2,
+   "explain": "Equal contents, but two different list objects."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "x = 10\nx //= 3\nx **= 2\nprint(x)",
+   "options": [
+    "11",
+    "None",
+    "3",
+    "9"
+   ],
+   "answer": 3,
+   "explain": "10 // 3 is 3, then 3 ** 2 is 9."
+  }
+ ]
+}

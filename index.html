@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Quest — learn Python by playing</title>
+<meta name="description" content="A free, interactive Python course: 850+ bite-sized notes, runnable code in your browser, quizzes, flashcards, XP and streaks. From print() to decorators and type hints.">
+<meta name="theme-color" content="#15112b">
+<meta property="og:title" content="Python Quest — learn Python by playing">
+<meta property="og:description" content="850+ bite-sized Python notes you can run in the browser, plus quizzes, flashcards, XP and streaks.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script>try{var s=JSON.parse(localStorage.getItem("pyquest.v1")||"{}").settings;if(s&&s.theme)document.documentElement.dataset.theme=s.theme}catch(e){}</script>
+<meta name="color-scheme" content="dark light">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<div id="app">
+  <header id="top">
+    <a class="logo" href="#/" aria-label="Python Quest home"><span id="logoPip"></span><span>Python <b>Quest</b></span></a>
+    <button class="pill searchbtn" id="searchBtn" aria-label="Search notes">🔍 <span id="searchLabel">Search notes…</span><kbd>Ctrl K</kbd></button>
+    <span class="spacer"></span>
+    <button class="pill" id="pomoBtn" aria-label="Focus timer">🍅 <span id="pomoTxt">Focus</span></button>
+    <a class="pill flame" id="flamePill" href="#/me" aria-label="Your streak"><b>🔥 0</b></a>
+    <a class="pill xp" id="xpPill" href="#/me" aria-label="Your XP and rank">⚡ <b id="xpNum">0</b> <span class="dim" id="rankName"></span></a>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark theme">🌙</button>
+  </header>
+  <nav id="rail" aria-label="Main">
+    <a class="rail-link" data-nav="home" href="#/"><span class="ic">🏠</span>Home</a>
+    <a class="rail-link" data-nav="map" href="#/map"><span class="ic">🗺️</span>Map</a>
+    <a class="rail-link" data-nav="quiz" href="#/quiz"><span class="ic">🎯</span>Quiz</a>
+    <a class="rail-link" data-nav="cards" href="#/cards"><span class="ic">🃏</span>Cards</a>
+    <a class="rail-link" data-nav="play" href="#/play"><span class="ic">🐍</span>Play</a>
+    <a class="rail-link" data-nav="glossary" href="#/glossary"><span class="ic">📖</span>Glossary</a>
+    <a class="rail-link" data-nav="me" href="#/me"><span class="ic">🏆</span>Trophies</a>
+    <span class="spacer"></span>
+    <a class="rail-link" data-nav="guide" href="#/guide"><span class="ic">❓</span>Guide</a>
+  </nav>
+  <main id="view" tabindex="-1"><div class="boot">Loading the quest…</div></main>
+  <nav id="tabbar" aria-label="Main (mobile)">
+    <a class="rail-link" data-nav="home" href="#/"><span class="ic">🏠</span>Home</a>
+    <a class="rail-link" data-nav="map" href="#/map"><span class="ic">🗺️</span>Map</a>
+    <a class="rail-link" data-nav="quiz" href="#/quiz"><span class="ic">🎯</span>Quiz</a>
+    <a class="rail-link" data-nav="cards" href="#/cards"><span class="ic">🃏</span>Cards</a>
+    <a class="rail-link" data-nav="play" href="#/play"><span class="ic">🐍</span>Play</a>
+    <a class="rail-link" data-nav="me" href="#/me"><span class="ic">🏆</span>Me</a>
+  </nav>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<noscript><p style="padding:90px 20px;text-align:center">Python Quest needs JavaScript to run. Please enable it and reload.</p></noscript>
+<script src="assets/vendor/marked.min.js"></script>
+<script src="assets/vendor/highlight.min.js"></script>
+<script src="assets/vendor/hljs-langs.js"></script>
+<script>
+(function(){function show(msg){var v=document.getElementById("view");if(v&&v.querySelector(".boot"))v.querySelector(".boot").innerHTML=msg}
+if(location.protocol==="file:")show("<h2>Open this site through a web server</h2><p>Browsers block this app when <code>index.html</code> is opened straight from a file or a zip. Publish it on GitHub Pages (Settings, Pages, branch <b>main</b>, folder <b>/ (root)</b>), or run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>.</p>");
+else setTimeout(function(){show("<h2>Still loading&hellip;</h2><p>If this stays here, reload the page. If you just published, GitHub Pages can take a minute or two, and <code>index.html</code> must be at the root of the published folder.</p>")},8000)})();
+</script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

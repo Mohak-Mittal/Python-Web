@@ -1,0 +1,38 @@
+{
+ "n": 20,
+ "name": "Serialization and Data Interchange",
+ "title": "20 - Serialization and Data Interchange",
+ "intro": "Serialising and exchanging data with JSON, pickle, CSV, XML, INI, TOML and YAML concepts.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-serialization.md",
+    "02-deserialization.md",
+    "03-json.md",
+    "04-json-module.md",
+    "05-json-encoding.md",
+    "06-json-decoding.md",
+    "07-json-files.md",
+    "08-json-formatting.md",
+    "09-custom-json-encoders.md",
+    "10-custom-json-decoders.md",
+    "11-pickle.md",
+    "12-pickling.md",
+    "13-unpickling.md",
+    "14-pickle-security.md",
+    "15-csv.md",
+    "16-csv-module.md",
+    "17-csv-reading.md",
+    "18-csv-writing.md",
+    "19-tsv.md",
+    "20-xml.md",
+    "21-xml-etree-elementtree.md",
+    "22-configparser.md",
+    "23-tomllib.md",
+    "24-ini-files.md",
+    "25-yaml-concepts.md"
+   ]
+  }
+ ]
+}

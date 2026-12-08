@@ -1,0 +1,28 @@
+{
+ "n": 25,
+ "name": "Iterators and Iterables",
+ "title": "25 - Iterators and Iterables",
+ "intro": "The iterable and iterator protocols and how to build custom iterators.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-iterable-protocol.md",
+    "02-iterator-protocol.md",
+    "03-iterable-versus-iterator.md",
+    "04-iterator-objects.md",
+    "05-iter.md",
+    "06-next.md",
+    "07-stopiteration.md",
+    "08-custom-iterators.md",
+    "09-iterable-classes.md",
+    "10-lazy-iteration.md",
+    "11-infinite-iterators.md",
+    "12-iterator-exhaustion.md",
+    "13-re-iterable-objects.md",
+    "14-collections-abc-iterable.md",
+    "15-collections-abc-iterator.md"
+   ]
+  }
+ ]
+}

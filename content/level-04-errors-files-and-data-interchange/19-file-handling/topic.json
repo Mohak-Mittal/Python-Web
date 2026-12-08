@@ -1,0 +1,48 @@
+{
+ "n": 19,
+ "name": "File Handling",
+ "title": "19 - File Handling",
+ "intro": "Working with files, paths and directories using open(), os, pathlib and shutil.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-file-concepts.md",
+    "02-file-paths.md",
+    "03-absolute-paths.md",
+    "04-relative-paths.md",
+    "05-open.md",
+    "06-closing-files.md",
+    "07-file-modes.md",
+    "08-read-mode.md",
+    "09-write-mode.md",
+    "10-append-mode.md",
+    "11-exclusive-creation-mode.md",
+    "12-binary-mode.md",
+    "13-text-mode.md",
+    "14-read.md",
+    "15-readline.md",
+    "16-readlines.md",
+    "17-write.md",
+    "18-writelines.md",
+    "19-file-pointers.md",
+    "20-seek.md",
+    "21-tell.md",
+    "22-buffering.md",
+    "23-file-encoding.md",
+    "24-newline-handling.md",
+    "25-with-statement.md",
+    "26-file-metadata.md",
+    "27-file-permissions.md",
+    "28-deleting-files.md",
+    "29-renaming-files.md",
+    "30-directories.md",
+    "31-os-module.md",
+    "32-pathlib-module.md",
+    "33-shutil-module.md",
+    "34-temporary-files.md",
+    "35-file-locking-concepts.md"
+   ]
+  }
+ ]
+}

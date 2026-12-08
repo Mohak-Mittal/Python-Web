@@ -1,0 +1,17 @@
+{
+ "n": 1,
+ "name": "Foundations",
+ "fullName": "Level 01 - Foundations",
+ "emoji": "🥚",
+ "world": "Hatchling Hills",
+ "color": "#4ade80",
+ "tagline": "Hatch from the egg: install, syntax, types, operators and I/O.",
+ "overview": "Set up Python, learn the syntax, core data types, operators and basic input/output. This is the base every later level builds on.",
+ "objectives": [
+  "Install and run Python and manage environments",
+  "Read and write correct Python syntax",
+  "Choose and convert between built-in data types",
+  "Use operators and format output confidently"
+ ],
+ "prerequisites": "None — this is the first level."
+}

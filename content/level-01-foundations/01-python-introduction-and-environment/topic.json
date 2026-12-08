@@ -1,0 +1,47 @@
+{
+ "n": 1,
+ "name": "Python Introduction and Environment",
+ "title": "01 - Python Introduction and Environment",
+ "intro": "What Python is, where it came from, how it runs, and how to set up a clean working environment.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-what-is-python.md",
+    "02-history-and-evolution-of-python.md",
+    "03-python-features.md",
+    "04-python-characteristics.md",
+    "05-python-implementations.md",
+    "06-cpython.md",
+    "07-pypy.md",
+    "08-jython.md",
+    "09-ironpython.md",
+    "10-python-versions.md",
+    "11-python-version-compatibility.md",
+    "12-installing-python.md",
+    "13-python-interpreter.md",
+    "14-python-repl.md",
+    "15-interactive-mode.md",
+    "16-running-python-scripts.md",
+    "17-python-execution-process.md",
+    "18-source-code-encoding.md",
+    "19-python-ides.md",
+    "20-python-code-editors.md",
+    "21-idle.md",
+    "22-python-shell.md",
+    "23-command-line-execution.md",
+    "24-command-line-arguments.md",
+    "25-environment-variables.md",
+    "26-virtual-environments.md",
+    "27-venv.md",
+    "28-pip.md",
+    "29-installing-packages.md",
+    "30-removing-packages.md",
+    "31-python-version-management.md",
+    "32-requirements-txt.md",
+    "33-python-documentation.md",
+    "34-python-help-system.md"
+   ]
+  }
+ ]
+}

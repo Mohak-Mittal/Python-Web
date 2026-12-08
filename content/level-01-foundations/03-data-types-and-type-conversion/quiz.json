@@ -1,0 +1,107 @@
+{
+ "topic": "03 - Data Types and Type Conversion",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "Which of these built-in types is immutable?",
+   "options": [
+    "list",
+    "dict",
+    "set",
+    "tuple"
+   ],
+   "answer": 3,
+   "explain": "Tuples can't be changed after creation; lists, dicts and sets can."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print(type(3 / 2).__name__, 3 // 2)",
+   "options": [
+    "float 1",
+    "1 float",
+    "int 1",
+    "float 1.5"
+   ],
+   "answer": 0,
+   "explain": "`/` always returns a float; `//` is floor division."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "print(bool(''), bool(' '), bool([]), bool([0]))",
+   "options": [
+    "False False False True",
+    "False True False True",
+    "True True False True",
+    "True False True False"
+   ],
+   "answer": 1,
+   "explain": "Empty containers and empty strings are falsy; a string with a space and a non-empty list are truthy."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print(int('42') + float('0.5'), int(7.9), int(-7.9))",
+   "options": [
+    "42 7 -7",
+    "-7 7 42.5",
+    "42.5 7 -7",
+    "42.5 8 -8"
+   ],
+   "answer": 2,
+   "explain": "`int()` truncates toward zero, it does not round."
+  },
+  {
+   "kind": "concept",
+   "q": "What is the type of `{}`?",
+   "options": [
+    "tuple",
+    "list",
+    "set",
+    "dict"
+   ],
+   "answer": 3,
+   "explain": "`{}` is an empty dict. Create an empty set with `set()`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print(isinstance(True, int), 0.1 + 0.2 == 0.3)",
+   "options": [
+    "True False",
+    "None",
+    "False True",
+    "True True"
+   ],
+   "answer": 0,
+   "explain": "bool is a subclass of int, and floating point can't represent 0.1 and 0.2 exactly."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "print(type(None).__name__, None == False, None is None)",
+   "options": [
+    "NoneType True True",
+    "NoneType False True",
+    "None False True",
+    "True False NoneType"
+   ],
+   "answer": 1,
+   "explain": "None is its own type and is not equal to False, even though it is falsy."
+  },
+  {
+   "kind": "bug",
+   "q": "Why does this fail?",
+   "code": "age = input('Age: ')   # user types 20\nprint(age + 1)",
+   "options": [
+    "print can't add",
+    "age is a keyword",
+    "input returns a string, so str + int fails",
+    "input needs a prompt of type int"
+   ],
+   "answer": 2,
+   "explain": "`input()` always returns `str`. Convert with `int(age)` first."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "n": 3,
+ "name": "Functions & Modular Programming",
+ "fullName": "Level 03 - Functions and Modular Programming",
+ "emoji": "🛠️",
+ "world": "Function Foundry",
+ "color": "#60a5fa",
+ "tagline": "Build reusable tools: functions, scope, functional style, comprehensions and modules.",
+ "overview": "Organise code into reusable functions and modules, and understand scope, closures, functional tools and unpacking.",
+ "objectives": [
+  "Design functions with flexible parameters",
+  "Explain LEGB scope, closures and name binding",
+  "Apply functional-programming tools and comprehensions",
+  "Structure code into modules and packages"
+ ],
+ "prerequisites": "Completion of Level 02 - Control Flow and Data Structures."
+}

@@ -1,0 +1,108 @@
+{
+ "topic": "23 - Dunder and Magic Methods",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class V:\n    def __init__(self, x): self.x = x\n    def __add__(self, o): return V(self.x + o.x)\n    def __repr__(self): return f'V({self.x})'\n\nprint(V(1) + V(2))",
+   "options": [
+    "<V object>",
+    "3",
+    "None",
+    "V(3)"
+   ],
+   "answer": 3,
+   "explain": "`+` calls `__add__`; printing uses `__str__` falling back to `__repr__`."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "class C:\n    def __len__(self): return 3\n    def __bool__(self): return False\n\nc = C()\nprint(len(c), bool(c))",
+   "options": [
+    "3 False",
+    "False 3",
+    "3 True",
+    "0 False"
+   ],
+   "answer": 0,
+   "explain": "`bool()` uses `__bool__` first and only falls back to `__len__` if it's missing."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class P:\n    def __init__(self, n): self.n = n\n    def __str__(self): return 'str:' + self.n\n    def __repr__(self): return 'repr:' + self.n\n\np = P('x')\nprint(p, [p], f'{p!r}')",
+   "options": [
+    "repr:x [repr:x] str:x",
+    "str:x [repr:x] repr:x",
+    "str:x [str:x] str:x",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "`print` uses str; containers show their items with repr; `!r` forces repr."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "class Bag:\n    def __init__(self): self.d = {}\n    def __getitem__(self, k): return self.d.get(k, 0)\n    def __setitem__(self, k, v): self.d[k] = v\n    def __contains__(self, k): return k in self.d\n\nb = Bag(); b['a'] = 2\nprint(b['a'], b['z'], 'a' in b)",
+   "options": [
+    "KeyError",
+    "True 0 2",
+    "2 0 True",
+    "2 None True"
+   ],
+   "answer": 2,
+   "explain": "Subscripting calls `__getitem__` / `__setitem__`; `in` calls `__contains__`."
+  },
+  {
+   "kind": "concept",
+   "q": "If you define `__eq__` but not `__hash__`, what happens?",
+   "options": [
+    "hash() uses id",
+    "It raises on creation",
+    "Nothing",
+    "The class becomes unhashable (hash is set to None)"
+   ],
+   "answer": 3,
+   "explain": "Python sets `__hash__ = None` when `__eq__` is defined alone, so instances can't be dict keys or set members."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Adder:\n    def __init__(self, n): self.n = n\n    def __call__(self, x): return x + self.n\n\nadd5 = Adder(5)\nprint(add5(3), callable(add5))",
+   "options": [
+    "8 True",
+    "True 8",
+    "8 False",
+    "TypeError"
+   ],
+   "answer": 0,
+   "explain": "`__call__` makes instances callable like functions."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "class Res:\n    def __enter__(self):\n        print('open')\n        return self\n    def __exit__(self, *a):\n        print('close')\n\nwith Res():\n    print('use')",
+   "options": [
+    "use\nopen\nclose",
+    "open\nuse\nclose",
+    "open\nclose\nuse",
+    "close\nuse\nopen"
+   ],
+   "answer": 1,
+   "explain": "`with` calls `__enter__`, runs the body, then `__exit__`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Slotted:\n    __slots__ = ('a',)\n\ns = Slotted()\ns.a = 1\ntry:\n    s.b = 2\nexcept AttributeError:\n    print('no b')",
+   "options": [
+    "AttributeError",
+    "b no",
+    "no b",
+    "nothing"
+   ],
+   "answer": 2,
+   "explain": "`__slots__` restricts attributes and removes the per-instance `__dict__`."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "topic": "02 - Syntax and Language Fundamentals",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "How does Python mark the start and end of a code block?",
+   "options": [
+    "Curly braces",
+    "BEGIN/END keywords",
+    "Indentation",
+    "Semicolons"
+   ],
+   "answer": 2,
+   "explain": "Indentation is part of Python's syntax; consistent indentation defines blocks."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "a = b = [1]\nb.append(2)\nprint(a)",
+   "options": [
+    "[2]",
+    "[1, 1, 2]",
+    "[1]",
+    "[1, 2]"
+   ],
+   "answer": 3,
+   "explain": "Chained assignment points both names at the same list, so changing it through `b` shows through `a` too."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "x, y = 1, 2\nx, y = y, x\nprint(x, y)",
+   "options": [
+    "2 1",
+    "1 2",
+    "2 2",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "The right side is evaluated first as a tuple, so the swap works without a temp variable."
+  },
+  {
+   "kind": "concept",
+   "q": "Which of these is a valid variable name?",
+   "options": [
+    "my-var",
+    "_total",
+    "class",
+    "2nd_place"
+   ],
+   "answer": 1,
+   "explain": "Names can start with a letter or underscore, can't contain hyphens, and can't be keywords such as `class`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "x = 5\nx = 'five'\nprint(type(x).__name__)",
+   "options": [
+    "int",
+    "TypeError",
+    "str",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "Python is dynamically typed: names can be rebound to values of any type."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "print('a\\tb')\nprint(r'a\\tb')",
+   "options": [
+    "a b\na b",
+    "a\\tb\na\tb",
+    "a\\tb\na\\tb",
+    "a\tb\na\\tb"
+   ],
+   "answer": 3,
+   "explain": "A normal string turns \\t into a tab character; a raw string keeps the backslash and the t."
+  },
+  {
+   "kind": "concept",
+   "q": "Python is called 'strongly typed' because...",
+   "options": [
+    "it won't silently mix incompatible types like 'a' + 1",
+    "it checks types before running",
+    "variables must be declared with a type",
+    "it never converts types at all"
+   ],
+   "answer": 0,
+   "explain": "`'a' + 1` raises TypeError. Strong typing means no silent nonsense conversions; dynamic typing means types are checked at run time."
+  },
+  {
+   "kind": "bug",
+   "q": "Why does this raise an error?",
+   "code": "total = 10\n  print(total)",
+   "options": [
+    "print isn't defined",
+    "Unexpected indentation (IndentationError)",
+    "total is a keyword",
+    "Strings need quotes"
+   ],
+   "answer": 1,
+   "explain": "A line can't be indented unless it belongs to a block like `if` or `def`."
+  }
+ ]
+}

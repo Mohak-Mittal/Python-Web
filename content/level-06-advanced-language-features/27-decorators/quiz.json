@@ -1,0 +1,107 @@
+{
+ "topic": "27 - Decorators",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def shout(f):\n    def wrapper(*a):\n        return f(*a).upper()\n    return wrapper\n\n@shout\ndef hi(n): return 'hi ' + n\n\nprint(hi('ada'))",
+   "options": [
+    "hi ada",
+    "hi ADA",
+    "ADA HI",
+    "HI ADA"
+   ],
+   "answer": 3,
+   "explain": "`@shout` replaces `hi` with `wrapper`, which uppercases the result."
+  },
+  {
+   "kind": "concept",
+   "q": "`@dec` above `def f` is shorthand for what?",
+   "options": [
+    "f = dec(f)",
+    "dec = f(dec)",
+    "f = dec",
+    "dec(f()) is called"
+   ],
+   "answer": 0,
+   "explain": "The decorator receives the function and its return value replaces the name."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import functools\ndef deco(f):\n    @functools.wraps(f)\n    def w(*a, **k): return f(*a, **k)\n    return w\n\n@deco\ndef add(a, b):\n    'Add numbers.'\n    return a + b\n\nprint(add.__name__, add.__doc__)",
+   "options": [
+    "w None",
+    "add Add numbers.",
+    "w Add numbers.",
+    "numbers. Add add"
+   ],
+   "answer": 1,
+   "explain": "`functools.wraps` copies the name and docstring to the wrapper."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def repeat(n):\n    def deco(f):\n        def w(*a):\n            return [f(*a) for _ in range(n)]\n        return w\n    return deco\n\n@repeat(3)\ndef one(): return 1\n\nprint(one())",
+   "options": [
+    "[3]",
+    "1] 1, [1,",
+    "[1, 1, 1]",
+    "1"
+   ],
+   "answer": 2,
+   "explain": "A decorator with arguments is a function that returns a decorator."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def a(f): return lambda: '<a>' + f() + '</a>'\ndef b(f): return lambda: '<b>' + f() + '</b>'\n\n@a\n@b\ndef t(): return 'x'\n\nprint(t())",
+   "options": [
+    "<b><a>x</a></b>",
+    "x",
+    "None",
+    "<a><b>x</b></a>"
+   ],
+   "answer": 3,
+   "explain": "Decorators apply bottom up, so `b` wraps first and `a` wraps the result."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "from functools import lru_cache\ncalls = []\n\n@lru_cache(maxsize=None)\ndef sq(n):\n    calls.append(n)\n    return n * n\n\nsq(3); sq(3); sq(4)\nprint(calls)",
+   "options": [
+    "[3, 4]",
+    "4] [3,",
+    "[3, 3, 4]",
+    "[4]"
+   ],
+   "answer": 0,
+   "explain": "`lru_cache` stores results, so `sq(3)` ran only once."
+  },
+  {
+   "kind": "concept",
+   "q": "Why use `*args, **kwargs` in a wrapper?",
+   "options": [
+    "To hide errors",
+    "So it works with any function signature",
+    "To make it faster",
+    "It is required syntax"
+   ],
+   "answer": 1,
+   "explain": "The wrapper forwards whatever arguments it receives."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "def log(f):\n    def w(*a):\n        print('calling')\n        f(*a)\n    return w\n\n@log\ndef add(a, b): return a + b\n\nprint(add(1, 2))",
+   "options": [
+    "log needs two parameters",
+    "Nothing",
+    "The wrapper forgets to return f(*a), so add returns None",
+    "print can't be used in a wrapper"
+   ],
+   "answer": 2,
+   "explain": "Wrappers should `return` the wrapped function's result."
+  }
+ ]
+}

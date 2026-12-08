@@ -1,0 +1,107 @@
+{
+ "topic": "26 - Generators",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def gen():\n    yield 1\n    yield 2\n\ng = gen()\nprint(next(g), next(g))",
+   "options": [
+    "[1, 2]",
+    "1 1",
+    "1 2",
+    "2 1"
+   ],
+   "answer": 2,
+   "explain": "Each `next` resumes the function until the following `yield`."
+  },
+  {
+   "kind": "concept",
+   "q": "What happens when you call a generator function?",
+   "options": [
+    "It returns a list",
+    "It raises an error",
+    "The body runs immediately",
+    "It returns a generator object without running the body yet"
+   ],
+   "answer": 3,
+   "explain": "The body runs lazily, one `next()` at a time."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(sum(countdown(4)))",
+   "options": [
+    "10",
+    "4",
+    "6",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "4 + 3 + 2 + 1 = 10; `sum` consumes the generator."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def inner():\n    yield 1\n    yield 2\n\ndef outer():\n    yield 0\n    yield from inner()\n    yield 3\n\nprint(list(outer()))",
+   "options": [
+    "3] 2, 1, [0,",
+    "[0, 1, 2, 3]",
+    "[0, [1, 2], 3]",
+    "[0, 3]"
+   ],
+   "answer": 1,
+   "explain": "`yield from` delegates to another iterable, yielding all its items."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "g = (n * n for n in range(4))\nprint(sum(g), sum(g))",
+   "options": [
+    "14 14",
+    "0 0",
+    "14 0",
+    "0 14"
+   ],
+   "answer": 2,
+   "explain": "A generator is consumed once; the second `sum` sees nothing."
+  },
+  {
+   "kind": "concept",
+   "q": "What is the main benefit of a generator over a list?",
+   "options": [
+    "It can be indexed",
+    "It sorts items",
+    "It is always faster",
+    "It produces items on demand, using little memory"
+   ],
+   "answer": 3,
+   "explain": "Great for big or infinite streams."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def acc():\n    total = 0\n    while True:\n        x = yield total\n        total += x\n\na = acc()\nnext(a)\nprint(a.send(5), a.send(10))",
+   "options": [
+    "5 15",
+    "0 5",
+    "5 10",
+    "15 5"
+   ],
+   "answer": 0,
+   "explain": "`send(v)` makes the paused `yield` return `v`, then runs to the next `yield`."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "def gen():\n    yield 1\n\ng = gen()\nprint(list(g))\nprint(next(g))",
+   "options": [
+    "Nothing",
+    "next(g) raises StopIteration after the generator is exhausted",
+    "yield can't be used with print",
+    "gen needs a return"
+   ],
+   "answer": 1,
+   "explain": "Exhausted generators raise `StopIteration` on `next`."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "n": 9,
+ "name": "Lists in Depth",
+ "title": "09 - Lists in Depth",
+ "intro": "Lists in depth: creation, access, mutation, copying, comprehensions and every list method.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-list-creation.md",
+    "02-empty-lists.md",
+    "03-list-indexing.md",
+    "04-positive-indexing.md",
+    "05-negative-indexing.md",
+    "06-list-slicing.md",
+    "07-updating-list-elements.md",
+    "08-adding-elements.md",
+    "09-removing-elements.md",
+    "10-list-concatenation.md",
+    "11-list-repetition.md",
+    "12-list-comparison.md",
+    "13-nested-lists.md",
+    "14-list-unpacking.md",
+    "15-list-aliasing.md",
+    "16-shallow-copy.md",
+    "17-deep-copy.md",
+    "18-list-comprehensions.md",
+    "19-nested-list-comprehensions.md",
+    "20-conditional-list-comprehensions.md",
+    "21-list-memory-behaviour.md"
+   ]
+  },
+  {
+   "name": "List Methods",
+   "notes": [
+    "list-methods/22-append.md",
+    "list-methods/23-extend.md",
+    "list-methods/24-insert.md",
+    "list-methods/25-remove.md",
+    "list-methods/26-pop.md",
+    "list-methods/27-clear.md",
+    "list-methods/28-index.md",
+    "list-methods/29-count.md",
+    "list-methods/30-sort.md",
+    "list-methods/31-reverse.md",
+    "list-methods/32-copy.md"
+   ]
+  }
+ ]
+}

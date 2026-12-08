@@ -1,0 +1,17 @@
+{
+ "n": 2,
+ "name": "Control Flow & Data Structures",
+ "fullName": "Level 02 - Control Flow and Data Structures",
+ "emoji": "🌿",
+ "world": "Loop Jungle",
+ "color": "#22d3ee",
+ "tagline": "Make decisions, repeat actions and master strings, lists, tuples, dicts and sets.",
+ "overview": "Make decisions, repeat work, and master Python's built-in collection types: strings, lists, tuples, dictionaries and sets.",
+ "objectives": [
+  "Control program flow with conditionals, match-case and loops",
+  "Use every string method and understand Unicode basics",
+  "Work fluently with lists, tuples, dictionaries and sets",
+  "Know the cost and semantics of each collection operation"
+ ],
+ "prerequisites": "Completion of Level 01 - Foundations."
+}

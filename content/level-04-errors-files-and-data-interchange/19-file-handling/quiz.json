@@ -1,0 +1,107 @@
+{
+ "topic": "19 - File Handling",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import tempfile, os\nd = tempfile.mkdtemp()\np = os.path.join(d, 'a.txt')\nwith open(p, 'w') as f:\n    f.write('hi\\nthere\\n')\nwith open(p) as f:\n    print(f.readlines())",
+   "options": [
+    "['hi', 'there']",
+    "'hi\\nthere\\n'",
+    "'there\\n'] ['hi\\n',",
+    "['hi\\n', 'there\\n']"
+   ],
+   "answer": 3,
+   "explain": "`readlines()` returns a list of lines *including* the newline characters."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import tempfile, os\np = os.path.join(tempfile.mkdtemp(), 'n.txt')\nfor mode, text in (('w', 'A'), ('a', 'B'), ('w', 'C')):\n    with open(p, mode) as f:\n        f.write(text)\nprint(open(p).read())",
+   "options": [
+    "C",
+    "None",
+    "ABC",
+    "AB"
+   ],
+   "answer": 0,
+   "explain": "`'w'` truncates the file, `'a'` appends; the last write used `'w'`."
+  },
+  {
+   "kind": "concept",
+   "q": "Why prefer `with open(...) as f:`?",
+   "options": [
+    "It's faster",
+    "It closes the file automatically, even on errors",
+    "It makes the file read-only",
+    "It handles binary data"
+   ],
+   "answer": 1,
+   "explain": "The context manager guarantees `f.close()` runs."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import tempfile, os\np = os.path.join(tempfile.mkdtemp(), 'x.txt')\nopen(p, 'w').write('hello world')\nwith open(p) as f:\n    print(f.read(5), f.tell(), f.read(1), repr(f.read()))",
+   "options": [
+    "hello 5   'orld'",
+    "'world'   5 hello",
+    "hello 5   'world'",
+    "hello 5 w 'orld'"
+   ],
+   "answer": 2,
+   "explain": "`read(n)` reads n characters and moves the file pointer; after 5 chars the next one is the space."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "from pathlib import Path\np = Path('/data/logs/app.log')\nprint(p.name, p.suffix, p.parent.name, p.stem)",
+   "options": [
+    "app .log logs app.log",
+    "app.log log logs app",
+    "app logs .log app.log",
+    "app.log .log logs app"
+   ],
+   "answer": 3,
+   "explain": "`pathlib` splits paths into handy attributes."
+  },
+  {
+   "kind": "concept",
+   "q": "Which mode opens a file for writing but fails if it already exists?",
+   "options": [
+    "'x'",
+    "'r+'",
+    "'w'",
+    "'a'"
+   ],
+   "answer": 0,
+   "explain": "`'x'` is exclusive creation."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import tempfile, os\np = os.path.join(tempfile.mkdtemp(), 'b.bin')\nwith open(p, 'wb') as f:\n    f.write(bytes([72, 105]))\nprint(open(p, 'rb').read(), open(p).read())",
+   "options": [
+    "Hi b'Hi'",
+    "b'Hi' Hi",
+    "b'Hi' b'Hi'",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "Binary mode returns `bytes`; text mode decodes them to `str`."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "f = open('data.txt')\ndata = f.read()\nraise RuntimeError('oops')\nf.close()",
+   "options": [
+    "open needs mode 'rb'",
+    "Nothing",
+    "The file is never closed if an error happens; use with",
+    "read() can't be used before close()"
+   ],
+   "answer": 2,
+   "explain": "An exception skips `f.close()`; a `with` block handles it."
+  }
+ ]
+}

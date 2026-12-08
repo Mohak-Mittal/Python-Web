@@ -1,0 +1,73 @@
+{
+ "n": 18,
+ "name": "Exception Handling",
+ "title": "18 - Exception Handling",
+ "intro": "Errors and exceptions: try/except, raising, chaining, custom exceptions, groups and warnings.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-syntax-errors.md",
+    "02-runtime-errors.md",
+    "03-logical-errors.md",
+    "04-exceptions.md",
+    "05-exception-hierarchy.md",
+    "06-try-statement.md",
+    "07-except-statement.md",
+    "08-multiple-exception-handlers.md",
+    "09-multiple-exception-types.md",
+    "10-else-clause.md",
+    "11-finally-clause.md",
+    "12-raise-statement.md",
+    "13-re-raising-exceptions.md",
+    "14-exception-chaining.md",
+    "15-raise-from.md",
+    "16-custom-exceptions.md",
+    "17-exception-classes.md",
+    "18-exception-attributes.md",
+    "19-tracebacks.md",
+    "20-assert.md",
+    "21-exceptiongroup.md",
+    "22-except.md",
+    "23-warnings.md",
+    "24-warnings-module.md",
+    "25-error-handling-practices.md"
+   ]
+  },
+  {
+   "name": "Built-in Exceptions",
+   "notes": [
+    "built-in-exceptions/26-exception.md",
+    "built-in-exceptions/27-baseexception.md",
+    "built-in-exceptions/28-arithmeticerror.md",
+    "built-in-exceptions/29-zerodivisionerror.md",
+    "built-in-exceptions/30-overflowerror.md",
+    "built-in-exceptions/31-floatingpointerror.md",
+    "built-in-exceptions/32-assertionerror.md",
+    "built-in-exceptions/33-attributeerror.md",
+    "built-in-exceptions/34-importerror.md",
+    "built-in-exceptions/35-modulenotfounderror.md",
+    "built-in-exceptions/36-indexerror.md",
+    "built-in-exceptions/37-keyerror.md",
+    "built-in-exceptions/38-nameerror.md",
+    "built-in-exceptions/39-unboundlocalerror.md",
+    "built-in-exceptions/40-oserror.md",
+    "built-in-exceptions/41-filenotfounderror.md",
+    "built-in-exceptions/42-permissionerror.md",
+    "built-in-exceptions/43-runtimeerror.md",
+    "built-in-exceptions/44-notimplementederror.md",
+    "built-in-exceptions/45-stopiteration.md",
+    "built-in-exceptions/46-syntaxerror.md",
+    "built-in-exceptions/47-indentationerror.md",
+    "built-in-exceptions/48-taberror.md",
+    "built-in-exceptions/49-typeerror.md",
+    "built-in-exceptions/50-valueerror.md",
+    "built-in-exceptions/51-unicodeerror.md",
+    "built-in-exceptions/52-warning.md",
+    "built-in-exceptions/53-deprecationwarning.md",
+    "built-in-exceptions/54-runtimewarning.md",
+    "built-in-exceptions/55-userwarning.md"
+   ]
+  }
+ ]
+}

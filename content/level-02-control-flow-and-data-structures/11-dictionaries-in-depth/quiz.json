@@ -1,0 +1,108 @@
+{
+ "topic": "11 - Dictionaries in Depth",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "d = {'a': 1}\nprint(d.get('b'), d.get('b', 0), 'a' in d)",
+   "options": [
+    "KeyError",
+    "0 0 True",
+    "True 0 None",
+    "None 0 True"
+   ],
+   "answer": 3,
+   "explain": "`get` never raises; it returns None or your default."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "d = {}\nfor w in 'abca':\n    d[w] = d.get(w, 0) + 1\nprint(d)",
+   "options": [
+    "{'a': 2, 'b': 1, 'c': 1}",
+    "1} 'c': 1, 'b': 2, {'a':",
+    "{'a': 1, 'b': 1, 'c': 1}",
+    "{'a': 1, 'b': 1, 'c': 1, 'a2': 1}"
+   ],
+   "answer": 0,
+   "explain": "A classic counting pattern."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "a = {'x': 1, 'y': 2}\nb = {'y': 9, 'z': 3}\nprint(a | b)",
+   "options": [
+    "{'x': 1, 'y': 2, 'z': 3}",
+    "{'x': 1, 'y': 9, 'z': 3}",
+    "{'y': 9}",
+    "3} 'z': 9, 'y': 1, {'x':"
+   ],
+   "answer": 1,
+   "explain": "Merging with `|` (3.9+): the right side wins on duplicate keys."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "d = {'a': 1, 'b': 2}\nfor k, v in d.items():\n    print(k, v)\nprint(list(d), list(d.values()))",
+   "options": [
+    "a 1\nb 2\n[1, 2] ['a', 'b']",
+    "['a', 'b'] [1, 2]\nb 2\na 1",
+    "a 1\nb 2\n['a', 'b'] [1, 2]",
+    "a b\n1 2\n['a', 'b'] [1, 2]"
+   ],
+   "answer": 2,
+   "explain": "Iterating a dict gives keys; `.items()` gives pairs; order is insertion order."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `d.setdefault('k', [])` do?",
+   "options": [
+    "Raises if k exists",
+    "Deletes k",
+    "Always replaces the value",
+    "Returns the existing value, or inserts and returns the default"
+   ],
+   "answer": 3,
+   "explain": "Handy for grouping: `d.setdefault(key, []).append(x)`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "d = {'a': 1}\nv = d.pop('a')\nprint(v, d, d.pop('zz', 'none'))",
+   "options": [
+    "1 {} none",
+    "none {} 1",
+    "1 {'a': 1} none",
+    "KeyError"
+   ],
+   "answer": 0,
+   "explain": "`pop` removes and returns; a default avoids KeyError."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "sq = {n: n * n for n in range(4) if n}\nprint(sq)",
+   "options": [
+    "{0: 0, 1: 1, 2: 4, 3: 9}",
+    "{1: 1, 2: 4, 3: 9}",
+    "{1, 4, 9}",
+    "9} 3: 4, 2: 1, {1:"
+   ],
+   "answer": 1,
+   "explain": "The `if n` filter drops 0 because it's falsy."
+  },
+  {
+   "kind": "bug",
+   "q": "Why does this raise TypeError?",
+   "code": "d = {[1, 2]: 'list key'}",
+   "options": [
+    "Values must be strings",
+    "Dicts can't hold lists",
+    "Lists are unhashable so can't be keys",
+    "Keys must be strings"
+   ],
+   "answer": 2,
+   "explain": "Use a tuple `(1, 2)` as the key instead."
+  }
+ ]
+}

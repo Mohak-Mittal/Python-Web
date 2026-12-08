@@ -1,0 +1,107 @@
+{
+ "topic": "28 - Context Managers",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Tag:\n    def __enter__(self):\n        print('open'); return self\n    def __exit__(self, *exc):\n        print('close')\n\nwith Tag():\n    print('inside')",
+   "options": [
+    "open\ninside\nclose",
+    "inside\nopen\nclose",
+    "open\nclose\ninside",
+    "close\ninside\nopen"
+   ],
+   "answer": 0,
+   "explain": "`__enter__` runs first, the body next, and `__exit__` last even if an error occurs."
+  },
+  {
+   "kind": "concept",
+   "q": "Why use `with open(...) as f`?",
+   "options": [
+    "It locks the disk",
+    "It closes the file automatically, even on errors",
+    "It makes reading faster",
+    "It is required to read text"
+   ],
+   "answer": 1,
+   "explain": "The context manager guarantees cleanup."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "from contextlib import contextmanager\n\n@contextmanager\ndef tag(name):\n    print('<' + name + '>')\n    yield\n    print('</' + name + '>')\n\nwith tag('b'):\n    print('hi')",
+   "options": [
+    "hi\n<b>\n</b>",
+    "<b>\n</b>\nhi",
+    "<b>\nhi\n</b>",
+    "</b>\nhi\n<b>"
+   ],
+   "answer": 2,
+   "explain": "Code before `yield` is setup, after it is teardown."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Quiet:\n    def __enter__(self): return self\n    def __exit__(self, t, v, tb): return True\n\nwith Quiet():\n    1 / 0\nprint('survived')",
+   "options": [
+    "Nothing is printed",
+    "None",
+    "ZeroDivisionError",
+    "survived"
+   ],
+   "answer": 3,
+   "explain": "Returning `True` from `__exit__` suppresses the exception."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from contextlib import suppress\nwith suppress(KeyError):\n    {}['x']\nprint('ok')",
+   "options": [
+    "ok",
+    "KeyError",
+    "None",
+    "SyntaxError"
+   ],
+   "answer": 0,
+   "explain": "`suppress` ignores the listed exception types."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `contextlib.ExitStack` do?",
+   "options": [
+    "Limits recursion",
+    "Manages a variable number of context managers",
+    "Exits the program",
+    "Stacks decorators"
+   ],
+   "answer": 1,
+   "explain": "Handy when you open many files or resources in a loop."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "class R:\n    def __enter__(self): return 'resource'\n    def __exit__(self, *a): pass\n\nwith R() as r:\n    print(r)",
+   "options": [
+    "<R object>",
+    "None",
+    "resource",
+    "SyntaxError"
+   ],
+   "answer": 2,
+   "explain": "`as` binds whatever `__enter__` returns."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "from contextlib import contextmanager\n\n@contextmanager\ndef res():\n    print('open')\n    print('close')\n\nwith res():\n    pass",
+   "options": [
+    "print can't be used",
+    "with needs two managers",
+    "Nothing",
+    "The generator never yields, so it fails with RuntimeError"
+   ],
+   "answer": 3,
+   "explain": "A `@contextmanager` function must `yield` exactly once."
+  }
+ ]
+}

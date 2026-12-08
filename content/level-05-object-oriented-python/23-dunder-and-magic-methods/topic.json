@@ -1,0 +1,64 @@
+{
+ "n": 23,
+ "name": "Dunder and Magic Methods",
+ "title": "23 - Dunder and Magic Methods",
+ "intro": "Special (dunder) methods that let your objects integrate with the language.",
+ "groups": [
+  {
+   "name": "Dunder Methods",
+   "notes": [
+    "dunder-methods/01-new.md",
+    "dunder-methods/02-init.md",
+    "dunder-methods/03-del.md",
+    "dunder-methods/04-str.md",
+    "dunder-methods/05-repr.md",
+    "dunder-methods/06-bytes.md",
+    "dunder-methods/07-format.md",
+    "dunder-methods/08-bool.md",
+    "dunder-methods/09-hash.md",
+    "dunder-methods/10-eq.md",
+    "dunder-methods/11-ne.md",
+    "dunder-methods/12-lt.md",
+    "dunder-methods/13-le.md",
+    "dunder-methods/14-gt.md",
+    "dunder-methods/15-ge.md",
+    "dunder-methods/16-add.md",
+    "dunder-methods/17-sub.md",
+    "dunder-methods/18-mul.md",
+    "dunder-methods/19-truediv.md",
+    "dunder-methods/20-floordiv.md",
+    "dunder-methods/21-mod.md",
+    "dunder-methods/22-pow.md",
+    "dunder-methods/23-iadd.md",
+    "dunder-methods/24-getitem.md",
+    "dunder-methods/25-setitem.md",
+    "dunder-methods/26-delitem.md",
+    "dunder-methods/27-contains.md",
+    "dunder-methods/28-iter.md",
+    "dunder-methods/29-next.md",
+    "dunder-methods/30-call.md",
+    "dunder-methods/31-enter.md",
+    "dunder-methods/32-exit.md",
+    "dunder-methods/33-getattr.md",
+    "dunder-methods/34-getattribute.md",
+    "dunder-methods/35-setattr.md",
+    "dunder-methods/36-delattr.md",
+    "dunder-methods/37-dir.md",
+    "dunder-methods/38-len.md",
+    "dunder-methods/39-missing.md",
+    "dunder-methods/40-slots.md",
+    "dunder-methods/41-class.md",
+    "dunder-methods/42-mro.md"
+   ]
+  },
+  {
+   "name": null,
+   "notes": [
+    "43-dunder-methods-overview.md",
+    "44-magic-methods-and-operator-overloading.md",
+    "45-special-method-lookup.md",
+    "46-python-data-model.md"
+   ]
+  }
+ ]
+}

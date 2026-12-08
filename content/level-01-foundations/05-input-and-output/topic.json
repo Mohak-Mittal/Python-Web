@@ -1,0 +1,30 @@
+{
+ "n": 5,
+ "name": "Input and Output",
+ "title": "05 - Input and Output",
+ "intro": "Reading input and producing formatted output with print(), input() and Python's formatting systems.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-print.md",
+    "02-input.md",
+    "03-output-formatting.md",
+    "04-sep-parameter.md",
+    "05-end-parameter.md",
+    "06-file-parameter.md",
+    "07-flush-parameter.md",
+    "08-percent-formatting.md",
+    "09-str-format.md",
+    "10-f-strings.md",
+    "11-advanced-f-strings.md",
+    "12-format-specifications.md",
+    "13-numeric-formatting.md",
+    "14-string-alignment.md",
+    "15-padding.md",
+    "16-width-and-precision.md",
+    "17-repr-versus-str.md"
+   ]
+  }
+ ]
+}

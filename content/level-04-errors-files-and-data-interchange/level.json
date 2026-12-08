@@ -1,0 +1,16 @@
+{
+ "n": 4,
+ "name": "Errors, Files & Data Interchange",
+ "fullName": "Level 04 - Errors Files and Data Interchange",
+ "emoji": "🌋",
+ "world": "Exception Volcano",
+ "color": "#fbbf24",
+ "tagline": "Survive errors, read and write files, and speak JSON, CSV and friends.",
+ "overview": "Handle failure gracefully, work with files and directories, and exchange data through standard formats.",
+ "objectives": [
+  "Use the full exception model, including chaining and groups",
+  "Read, write and manage files and paths safely",
+  "Serialise data with JSON, CSV, pickle, XML, INI and TOML"
+ ],
+ "prerequisites": "Completion of Level 03 - Functions and Modular Programming."
+}

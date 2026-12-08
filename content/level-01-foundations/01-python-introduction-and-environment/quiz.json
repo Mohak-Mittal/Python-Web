@@ -1,0 +1,104 @@
+{
+ "topic": "01 - Python Introduction and Environment",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "Which implementation of Python is the reference one, written in C?",
+   "options": [
+    "PyPy",
+    "CPython",
+    "Jython",
+    "IronPython"
+   ],
+   "answer": 1,
+   "explain": "CPython is the reference implementation most people mean by 'Python'. PyPy is a JIT-compiled alternative; Jython and IronPython target the JVM and .NET."
+  },
+  {
+   "kind": "concept",
+   "q": "What is the main purpose of a virtual environment (`venv`)?",
+   "options": [
+    "To install Python itself",
+    "To make Python run faster",
+    "To give each project its own isolated packages",
+    "To compile Python to machine code"
+   ],
+   "answer": 2,
+   "explain": "A venv keeps one project's packages separate from others, so versions never clash."
+  },
+  {
+   "kind": "concept",
+   "q": "Which command installs the `requests` package into the active environment?",
+   "options": [
+    "venv add requests",
+    "python install requests",
+    "pip get requests",
+    "pip install requests"
+   ],
+   "answer": 3,
+   "explain": "`pip install <name>` downloads and installs a package from PyPI."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import sys\nprint(sys.version_info.major)",
+   "options": [
+    "3",
+    "Python",
+    "2",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "Python 3 is the only supported major version today, so `major` is 3."
+  },
+  {
+   "kind": "output",
+   "q": "What does `__name__` hold when you run a file directly?",
+   "code": "print(__name__)",
+   "options": [
+    "main",
+    "__main__",
+    "__file__",
+    "script"
+   ],
+   "answer": 1,
+   "explain": "When a file is run as a script its `__name__` is the string `'__main__'`; when imported it is the module's name."
+  },
+  {
+   "kind": "concept",
+   "q": "What does the REPL stand for?",
+   "options": [
+    "Runtime Evaluation of Python Libraries",
+    "Run Execute Parse Loop",
+    "Read Eval Print Loop",
+    "Remote Execution Process Layer"
+   ],
+   "answer": 2,
+   "explain": "Read, Evaluate, Print, Loop: you type an expression and see the result immediately."
+  },
+  {
+   "kind": "bug",
+   "q": "Why does `pip install` seem to put packages in the wrong place?",
+   "code": "# you installed with pip, then ran with a different python\n$ pip install rich\n$ python3.11 -c 'import rich'   # ModuleNotFoundError",
+   "options": [
+    "imports need an __init__.py",
+    "pip only works with Python 2",
+    "rich is broken",
+    "pip and python belong to different installs; use python -m pip"
+   ],
+   "answer": 3,
+   "explain": "`python -m pip install x` guarantees the pip matches the interpreter you run."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `requirements.txt` usually contain?",
+   "options": [
+    "A list of packages (and versions) a project needs",
+    "Compiled bytecode",
+    "Your virtual environment",
+    "The Python source code"
+   ],
+   "answer": 0,
+   "explain": "`pip install -r requirements.txt` recreates the project's dependencies."
+  }
+ ]
+}

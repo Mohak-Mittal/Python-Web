@@ -1,0 +1,51 @@
+{
+ "n": 12,
+ "name": "Sets in Depth",
+ "title": "12 - Sets in Depth",
+ "intro": "Sets in depth: uniqueness, set algebra, frozensets and every set method.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-set-creation.md",
+    "02-empty-sets.md",
+    "03-set-uniqueness.md",
+    "04-set-mutability.md",
+    "05-adding-elements.md",
+    "06-removing-elements.md",
+    "07-union.md",
+    "08-intersection.md",
+    "09-difference.md",
+    "10-symmetric-difference.md",
+    "11-subsets.md",
+    "12-supersets.md",
+    "13-disjoint-sets.md",
+    "14-set-comprehensions.md",
+    "15-frozenset.md",
+    "16-set-operation-complexity.md"
+   ]
+  },
+  {
+   "name": "Set Methods",
+   "notes": [
+    "set-methods/17-add.md",
+    "set-methods/18-clear.md",
+    "set-methods/19-copy.md",
+    "set-methods/20-difference.md",
+    "set-methods/21-difference-update.md",
+    "set-methods/22-discard.md",
+    "set-methods/23-intersection.md",
+    "set-methods/24-intersection-update.md",
+    "set-methods/25-isdisjoint.md",
+    "set-methods/26-issubset.md",
+    "set-methods/27-issuperset.md",
+    "set-methods/28-pop.md",
+    "set-methods/29-remove.md",
+    "set-methods/30-symmetric-difference.md",
+    "set-methods/31-symmetric-difference-update.md",
+    "set-methods/32-union.md",
+    "set-methods/33-update.md"
+   ]
+  }
+ ]
+}

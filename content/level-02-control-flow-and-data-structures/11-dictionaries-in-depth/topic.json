@@ -1,0 +1,47 @@
+{
+ "n": 11,
+ "name": "Dictionaries in Depth",
+ "title": "11 - Dictionaries in Depth",
+ "intro": "Dictionaries in depth: access, mutation, views, ordering, hashing and every dict method.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-dictionary-creation.md",
+    "02-empty-dictionaries.md",
+    "03-dictionary-keys.md",
+    "04-dictionary-values.md",
+    "05-key-value-pairs.md",
+    "06-dictionary-access.md",
+    "07-adding-dictionary-elements.md",
+    "08-updating-dictionaries.md",
+    "09-deleting-dictionary-elements.md",
+    "10-dictionary-unpacking.md",
+    "11-dictionary-merging.md",
+    "12-dictionary-comprehensions.md",
+    "13-nested-dictionaries.md",
+    "14-dictionary-iteration.md",
+    "15-dictionary-views.md",
+    "16-dictionary-insertion-order.md",
+    "17-hashable-dictionary-keys.md",
+    "18-dictionary-equality.md"
+   ]
+  },
+  {
+   "name": "Dictionary Methods",
+   "notes": [
+    "dictionary-methods/19-clear.md",
+    "dictionary-methods/20-copy.md",
+    "dictionary-methods/21-fromkeys.md",
+    "dictionary-methods/22-get.md",
+    "dictionary-methods/23-items.md",
+    "dictionary-methods/24-keys.md",
+    "dictionary-methods/25-pop.md",
+    "dictionary-methods/26-popitem.md",
+    "dictionary-methods/27-setdefault.md",
+    "dictionary-methods/28-update.md",
+    "dictionary-methods/29-values.md"
+   ]
+  }
+ ]
+}

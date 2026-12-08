@@ -1,0 +1,105 @@
+{
+ "topic": "17 - Modules and Packages",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "What does `if __name__ == '__main__':` do?",
+   "options": [
+    "Declares the main function",
+    "Runs the block only when the file is executed directly, not imported",
+    "Runs the block on import",
+    "Imports __main__"
+   ],
+   "answer": 1,
+   "explain": "Code under this guard doesn't run when the module is imported."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import math as m\nfrom math import sqrt as root\nprint(m.pi > 3, root(16))",
+   "options": [
+    "False 4.0",
+    "4.0 True",
+    "True 4.0",
+    "True 4"
+   ],
+   "answer": 2,
+   "explain": "`import ... as` and `from ... import ... as` create aliases; `sqrt` returns a float."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import sys\nimport json\nprint('json' in sys.modules, json is sys.modules['json'])",
+   "options": [
+    "True False",
+    "False False",
+    "None",
+    "True True"
+   ],
+   "answer": 3,
+   "explain": "Imported modules are cached in `sys.modules`, so importing again is cheap and returns the same object."
+  },
+  {
+   "kind": "concept",
+   "q": "What is the role of `__init__.py` in a package folder?",
+   "options": [
+    "It marks the folder as a regular package and runs when the package is imported",
+    "It lists all files",
+    "It is required to run scripts",
+    "It stores pip settings"
+   ],
+   "answer": 0,
+   "explain": "It can be empty, or define the package's public names. (Namespace packages work without it.)"
+  },
+  {
+   "kind": "concept",
+   "q": "Where does Python look for modules?",
+   "options": [
+    "Only the current folder",
+    "Folders in `sys.path` (script folder, stdlib, site-packages…)",
+    "Only site-packages",
+    "Anywhere on disk"
+   ],
+   "answer": 1,
+   "explain": "`sys.path` is the ordered search list."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import os.path\nprint(os.path.basename('/a/b/c.txt'), os.path.splitext('c.tar.gz')[1])",
+   "options": [
+    "c.txt .tar.gz",
+    ".gz c.txt",
+    "c.txt .gz",
+    "c .txt"
+   ],
+   "answer": 2,
+   "explain": "`basename` is the last path part; `splitext` splits at the last dot."
+  },
+  {
+   "kind": "concept",
+   "q": "What is a circular import?",
+   "options": [
+    "Importing inside a loop",
+    "A relative import",
+    "Importing a module twice",
+    "Two modules importing each other, which can fail on half-initialised modules"
+   ],
+   "answer": 3,
+   "explain": "Fix by restructuring, importing inside functions, or moving shared code to a third module."
+  },
+  {
+   "kind": "bug",
+   "q": "Why might `from mypkg import *` not import everything?",
+   "code": "# mypkg/__init__.py\n__all__ = ['a']\n# b is also defined here",
+   "options": [
+    "`__all__` lists the only names star-import exposes",
+    "Star import never works",
+    "b is private by law",
+    "Packages can't define functions"
+   ],
+   "answer": 0,
+   "explain": "`__all__` controls what `import *` brings in."
+  }
+ ]
+}

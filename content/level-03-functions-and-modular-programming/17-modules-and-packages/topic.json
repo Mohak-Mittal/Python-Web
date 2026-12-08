@@ -1,0 +1,37 @@
+{
+ "n": 17,
+ "name": "Modules and Packages",
+ "title": "17 - Modules and Packages",
+ "intro": "Modules, packages, the import system and how Python finds and caches code.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-modules.md",
+    "02-creating-modules.md",
+    "03-import-statement.md",
+    "04-from-import.md",
+    "05-import-aliasing.md",
+    "06-multiple-imports.md",
+    "07-absolute-imports.md",
+    "08-relative-imports.md",
+    "09-packages.md",
+    "10-nested-packages.md",
+    "11-init-py.md",
+    "12-name.md",
+    "13-main.md",
+    "14-if-name-main.md",
+    "15-sys-path.md",
+    "16-module-caching.md",
+    "17-sys-modules.md",
+    "18-circular-imports.md",
+    "19-import-hooks.md",
+    "20-import-internals.md",
+    "21-importlib.md",
+    "22-lazy-imports.md",
+    "23-namespace-packages.md",
+    "24-package-distribution-basics.md"
+   ]
+  }
+ ]
+}

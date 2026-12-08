@@ -1,0 +1,26 @@
+{
+ "n": 16,
+ "name": "Comprehensions and Unpacking",
+ "title": "16 - Comprehensions and Unpacking",
+ "intro": "Comprehensions, generator expressions and the many forms of unpacking.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-list-comprehensions.md",
+    "02-dictionary-comprehensions.md",
+    "03-set-comprehensions.md",
+    "04-generator-expressions.md",
+    "05-nested-comprehensions.md",
+    "06-conditional-comprehensions.md",
+    "07-multiple-for-clauses.md",
+    "08-iterable-unpacking.md",
+    "09-extended-unpacking.md",
+    "10-starred-expressions.md",
+    "11-sequence-unpacking.md",
+    "12-dictionary-unpacking-with.md",
+    "13-dictionary-merging-with-unpacking.md"
+   ]
+  }
+ ]
+}

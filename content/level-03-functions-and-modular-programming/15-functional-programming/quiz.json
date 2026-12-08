@@ -1,0 +1,107 @@
+{
+ "topic": "15 - Functional Programming",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print(list(map(lambda x: x * 2, [1, 2, 3])), list(filter(lambda x: x > 1, [1, 2, 3])))",
+   "options": [
+    "[1, 2, 3] [2, 3]",
+    "[2, 4, 6] [1]",
+    "3] [2, 6] 4, [2,",
+    "[2, 4, 6] [2, 3]"
+   ],
+   "answer": 3,
+   "explain": "`map` transforms each item, `filter` keeps items whose function returns truthy."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "from functools import reduce\nprint(reduce(lambda a, b: a * b, [1, 2, 3, 4]))",
+   "options": [
+    "24",
+    "None",
+    "10",
+    "[1, 2, 3, 4]"
+   ],
+   "answer": 0,
+   "explain": "`reduce` folds the list into one value: ((1*2)*3)*4."
+  },
+  {
+   "kind": "concept",
+   "q": "What is a pure function?",
+   "options": [
+    "One that prints nothing",
+    "One whose output depends only on its inputs and has no side effects",
+    "One that uses recursion",
+    "One defined with lambda"
+   ],
+   "answer": 1,
+   "explain": "Pure functions are predictable and easy to test: same input, same output, nothing else changes."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from functools import partial\ndef power(b, e): return b ** e\nsquare = partial(power, e=2)\nprint(square(5), square(b=3))",
+   "options": [
+    "25 3",
+    "9 25",
+    "25 9",
+    "10 6"
+   ],
+   "answer": 2,
+   "explain": "`partial` pre-fills arguments to make a specialised function."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "m = map(str, [1, 2])\nprint(list(m), list(m))",
+   "options": [
+    "['1', '2'] ['1', '2']",
+    "[] []",
+    "[] '2'] ['1',",
+    "['1', '2'] []"
+   ],
+   "answer": 3,
+   "explain": "`map` returns a one-shot lazy iterator that is exhausted after the first pass."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "compose = lambda f, g: lambda x: f(g(x))\ninc = lambda x: x + 1\ndbl = lambda x: x * 2\nprint(compose(inc, dbl)(5), compose(dbl, inc)(5))",
+   "options": [
+    "11 12",
+    "None",
+    "12 11",
+    "11 11"
+   ],
+   "answer": 0,
+   "explain": "`compose(f, g)(x)` is f(g(x)): inc(dbl(5)) = 11, dbl(inc(5)) = 12."
+  },
+  {
+   "kind": "concept",
+   "q": "Which is a side effect?",
+   "options": [
+    "Returning a value",
+    "Modifying a global list",
+    "Using a parameter",
+    "Calling len()"
+   ],
+   "answer": 1,
+   "explain": "Changing state outside the function (or printing, writing files) is a side effect."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print(sorted(['bb', 'a', 'ccc'], key=len, reverse=True))",
+   "options": [
+    "['a', 'ccc', 'bb']",
+    "'a'] 'bb', ['ccc',",
+    "['ccc', 'bb', 'a']",
+    "['a', 'bb', 'ccc']"
+   ],
+   "answer": 2,
+   "explain": "`key` is a function applied to each item; `reverse=True` flips the order."
+  }
+ ]
+}

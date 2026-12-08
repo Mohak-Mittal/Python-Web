@@ -1,0 +1,34 @@
+{
+ "n": 27,
+ "name": "Decorators",
+ "title": "27 - Decorators",
+ "intro": "Decorators from first principles to functools-based tools and built-in decorators.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-decorator-concepts.md",
+    "02-function-decorators.md",
+    "03-nested-decorators.md",
+    "04-multiple-decorators.md",
+    "05-decorators-with-arguments.md",
+    "06-decorators-returning-functions.md",
+    "07-class-decorators.md",
+    "08-method-decorators.md",
+    "09-decorator-factories.md",
+    "10-functools-wraps.md",
+    "11-metadata-preservation.md",
+    "12-stateful-decorators.md",
+    "13-parameterized-decorators.md",
+    "14-staticmethod.md",
+    "15-classmethod.md",
+    "16-property.md",
+    "17-abstractmethod.md",
+    "18-cached-property.md",
+    "19-singledispatch.md",
+    "20-lru-cache.md",
+    "21-cache.md"
+   ]
+  }
+ ]
+}

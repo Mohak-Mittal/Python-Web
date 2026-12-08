@@ -1,0 +1,37 @@
+{
+ "n": 2,
+ "name": "Syntax and Language Fundamentals",
+ "title": "02 - Syntax and Language Fundamentals",
+ "intro": "The grammar and building blocks of the language: indentation, names, assignment, typing model and literals.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-python-syntax.md",
+    "02-indentation.md",
+    "03-statements.md",
+    "04-expressions.md",
+    "05-comments.md",
+    "06-documentation-conventions.md",
+    "07-keywords.md",
+    "08-identifiers.md",
+    "09-naming-conventions.md",
+    "10-variables.md",
+    "11-assignment.md",
+    "12-multiple-assignment.md",
+    "13-chained-assignment.md",
+    "14-reassignment.md",
+    "15-dynamic-typing.md",
+    "16-strong-typing.md",
+    "17-duck-typing.md",
+    "18-constants.md",
+    "19-literals.md",
+    "20-escape-sequences.md",
+    "21-line-continuation.md",
+    "22-semicolons.md",
+    "23-code-blocks.md",
+    "24-python-grammar.md"
+   ]
+  }
+ ]
+}
