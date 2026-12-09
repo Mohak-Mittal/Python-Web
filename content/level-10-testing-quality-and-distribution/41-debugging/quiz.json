@@ -1,0 +1,105 @@
+{
+ "topic": "41 - Debugging",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "In a traceback, where do you find the actual error type and message?",
+   "options": [
+    "It is not shown",
+    "On the last line",
+    "On the first line",
+    "In the middle"
+   ],
+   "answer": 1,
+   "explain": "Read from the bottom up: the last line names the exception."
+  },
+  {
+   "kind": "concept",
+   "q": "What do `n`, `s` and `r` do in pdb?",
+   "options": [
+    "Next, stop, restart",
+    "Nothing special",
+    "Next line (step over), step into a call, run until return",
+    "Number, string, repeat"
+   ],
+   "answer": 2,
+   "explain": "`n` steps over, `s` steps into, `r` finishes the current function."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import logging\nlog = logging.getLogger('x')\nlog.setLevel(logging.WARNING)\nprint(log.isEnabledFor(logging.INFO), log.isEnabledFor(logging.ERROR))",
+   "options": [
+    "True True",
+    "True False",
+    "None",
+    "False True"
+   ],
+   "answer": 3,
+   "explain": "A logger only emits messages at or above its level."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import traceback\ntry:\n    {}['k']\nexcept KeyError:\n    print(traceback.format_exc().strip().splitlines()[-1])",
+   "options": [
+    "KeyError: 'k'",
+    "'k' KeyError:",
+    "KeyError",
+    "{}['k']"
+   ],
+   "answer": 0,
+   "explain": "`format_exc` returns the full traceback; the last line is the error."
+  },
+  {
+   "kind": "concept",
+   "q": "Which environment variable disables every `breakpoint()` call?",
+   "options": [
+    "BREAKPOINT=none",
+    "PYTHONBREAKPOINT=0",
+    "PYTHONDEBUG=0",
+    "PDB=off"
+   ],
+   "answer": 1,
+   "explain": "`PYTHONBREAKPOINT` selects (or with 0 disables) the debugger hook."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "x = 42\nname = 'Ada'\nprint(f'{x=} {name!r}')",
+   "options": [
+    "x=42 Ada",
+    "'Ada' x=42",
+    "x=42 'Ada'",
+    "42 Ada"
+   ],
+   "answer": 2,
+   "explain": "`{x=}` shows the name and value; `!r` shows the repr."
+  },
+  {
+   "kind": "concept",
+   "q": "What is post-mortem debugging?",
+   "options": [
+    "Debugging after the release",
+    "Reading old logs",
+    "Running tests twice",
+    "Inspecting the frame where an exception occurred, after the crash"
+   ],
+   "answer": 3,
+   "explain": "`pdb.post_mortem()` or `pdb.pm()` opens the debugger on the failed frame."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the logging bug?",
+   "code": "import logging\nlogging.basicConfig(level=logging.WARNING)\nlogging.info('starting')\nprint('done')",
+   "options": [
+    "info is below the WARNING level, so the message is not shown",
+    "basicConfig can't set levels",
+    "print is needed",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "Lower the level to INFO or DEBUG to see it."
+  }
+ ]
+}

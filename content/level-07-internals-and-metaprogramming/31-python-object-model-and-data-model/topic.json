@@ -1,0 +1,38 @@
+{
+ "n": 31,
+ "name": "Python Object Model and Data Model",
+ "title": "31 - Python Object Model and Data Model",
+ "intro": "Objects, identity, descriptors, method binding and the Python data model.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-python-objects.md",
+    "02-values-and-types.md",
+    "03-object-identity.md",
+    "04-object-references.md",
+    "05-object-equality.md",
+    "06-id.md",
+    "07-type.md",
+    "08-is.md",
+    "09-isinstance.md",
+    "10-issubclass.md",
+    "11-attribute-resolution.md",
+    "12-attribute-access-protocol.md",
+    "13-descriptor-protocol.md",
+    "14-data-descriptors.md",
+    "15-non-data-descriptors.md",
+    "16-get.md",
+    "17-set.md",
+    "18-delete.md",
+    "19-properties-as-descriptors.md",
+    "20-method-binding.md",
+    "21-bound-methods.md",
+    "22-class-creation-protocol.md",
+    "23-object-lifecycle.md",
+    "24-special-method-lookup.md",
+    "25-python-data-model.md"
+   ]
+  }
+ ]
+}

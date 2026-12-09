@@ -1,0 +1,107 @@
+{
+ "topic": "34 - Metaprogramming and Dynamic Programming",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class P: ...\np = P()\nsetattr(p, 'name', 'Ada')\nprint(getattr(p, 'name'), getattr(p, 'age', 0), hasattr(p, 'name'))",
+   "options": [
+    "Ada None True",
+    "name 0 True",
+    "Ada 0 True",
+    "True 0 Ada"
+   ],
+   "answer": 2,
+   "explain": "`getattr` takes an optional default for missing attributes."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "Dog = type('Dog', (), {'sound': 'woof', 'speak': lambda self: self.sound})\nprint(Dog().speak(), Dog.__name__)",
+   "options": [
+    "None Dog",
+    "None",
+    "Dog woof",
+    "woof Dog"
+   ],
+   "answer": 3,
+   "explain": "`type(name, bases, dict)` builds a class dynamically."
+  },
+  {
+   "kind": "concept",
+   "q": "What is a metaclass?",
+   "options": [
+    "A class whose instances are classes",
+    "A class with no methods",
+    "A decorator",
+    "A module"
+   ],
+   "answer": 0,
+   "explain": "By default every class is an instance of `type`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Base:\n    registry = []\n    def __init_subclass__(cls, **kw):\n        super().__init_subclass__(**kw)\n        Base.registry.append(cls.__name__)\n\nclass A(Base): ...\nclass B(Base): ...\nprint(Base.registry)",
+   "options": [
+    "'B'] ['A',",
+    "['A', 'B']",
+    "[]",
+    "['Base']"
+   ],
+   "answer": 1,
+   "explain": "`__init_subclass__` runs each time a subclass is created."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "ns = {}\nexec('x = 6 * 7', ns)\nprint(ns['x'], eval('x + 1', ns))",
+   "options": [
+    "6 7",
+    "None 1",
+    "42 43",
+    "43 42"
+   ],
+   "answer": 2,
+   "explain": "`exec` runs statements into a namespace; `eval` evaluates an expression."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `__set_name__` receive?",
+   "options": [
+    "The instance",
+    "The module",
+    "Nothing",
+    "The owner class and the attribute name"
+   ],
+   "answer": 3,
+   "explain": "Descriptors learn their own attribute name at class creation."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Meta(type):\n    def __new__(m, name, bases, ns):\n        ns['tag'] = name.lower()\n        return super().__new__(m, name, bases, ns)\n\nclass Widget(metaclass=Meta): ...\nprint(Widget.tag)",
+   "options": [
+    "widget",
+    "Widget",
+    "Meta",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "A metaclass can add attributes while a class is being built."
+  },
+  {
+   "kind": "bug",
+   "q": "Why is this risky?",
+   "code": "user_text = input()\nresult = eval(user_text)",
+   "options": [
+    "Nothing",
+    "eval runs arbitrary code from untrusted input",
+    "input can't be evaluated",
+    "result is unused"
+   ],
+   "answer": 1,
+   "explain": "Never `eval` untrusted text; use `ast.literal_eval` for literals."
+  }
+ ]
+}

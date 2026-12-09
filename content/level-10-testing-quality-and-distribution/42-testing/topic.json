@@ -1,0 +1,34 @@
+{
+ "n": 42,
+ "name": "Testing",
+ "title": "42 - Testing",
+ "intro": "Testing fundamentals, unittest, mocking, coverage, doctests and pytest.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-testing-fundamentals.md",
+    "02-unit-testing.md",
+    "03-integration-testing.md",
+    "04-functional-testing.md",
+    "05-regression-testing.md",
+    "06-test-driven-development.md",
+    "07-unittest.md",
+    "08-test-cases.md",
+    "09-test-fixtures.md",
+    "10-test-suites.md",
+    "11-assertions.md",
+    "12-test-discovery.md",
+    "13-mocking.md",
+    "14-unittest-mock.md",
+    "15-patching.md",
+    "16-test-coverage.md",
+    "17-doctests.md",
+    "18-property-based-testing-concepts.md",
+    "19-parametrized-testing-concepts.md",
+    "20-pytest.md",
+    "21-test-automation.md"
+   ]
+  }
+ ]
+}

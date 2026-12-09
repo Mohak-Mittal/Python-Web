@@ -1,0 +1,33 @@
+{
+ "n": 41,
+ "name": "Debugging",
+ "title": "41 - Debugging",
+ "intro": "Finding and fixing bugs: tracebacks, pdb, logging and inspection.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-debugging-fundamentals.md",
+    "02-reading-tracebacks.md",
+    "03-understanding-errors.md",
+    "04-print-debugging.md",
+    "05-pdb.md",
+    "06-breakpoints.md",
+    "07-step-into.md",
+    "08-step-over.md",
+    "09-step-out.md",
+    "10-variable-inspection.md",
+    "11-stack-inspection.md",
+    "12-post-mortem-debugging.md",
+    "13-breakpoint.md",
+    "14-logging-for-debugging.md",
+    "15-logging-levels.md",
+    "16-logging-handlers.md",
+    "17-logging-formatters.md",
+    "18-logging-configuration.md",
+    "19-traceback.md",
+    "20-inspect.md"
+   ]
+  }
+ ]
+}

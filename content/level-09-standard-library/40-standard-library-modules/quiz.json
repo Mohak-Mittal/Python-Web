@@ -1,0 +1,108 @@
+{
+ "topic": "40 - Standard Library Modules",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from collections import Counter\nprint(Counter('banana').most_common(2))",
+   "options": [
+    "[('a', 3), ('n', 2)]",
+    "[('a', 3), ('b', 1)]",
+    "[('n', 2), ('a', 3)]",
+    "2)] ('n', 3), [('a',"
+   ],
+   "answer": 0,
+   "explain": "`most_common` lists items by count, highest first."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import json\nprint(json.dumps({'a': (1, 2), 'b': None, 'c': True}))",
+   "options": [
+    "true} \"c\": null, \"b\": 2], [1, {\"a\":",
+    "{\"a\": [1, 2], \"b\": null, \"c\": true}",
+    "{'a': (1, 2), 'b': None, 'c': True}",
+    "{\"a\": (1, 2), \"b\": null, \"c\": true}"
+   ],
+   "answer": 1,
+   "explain": "Tuples become lists, None becomes null, True becomes true."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from datetime import date, timedelta\nprint(date(2026, 12, 25) - date(2026, 12, 1), date(2026, 1, 31) + timedelta(days=1))",
+   "options": [
+    "24 2026-02-01",
+    "24 days 2026-01-32",
+    "24 days, 0:00:00 2026-02-01",
+    "2026-02-01 0:00:00 days, 24"
+   ],
+   "answer": 2,
+   "explain": "Subtracting dates gives a timedelta."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "import re\nprint(re.findall(r'\\d+', 'a1b22c333'), re.sub(r'\\s+', ' ', 'a   b \\n c'))",
+   "options": [
+    "['1', '2', '2', '3', '3', '3'] a b c",
+    "c b a '333'] '22', ['1',",
+    "['1', '22', '333'] a   b c",
+    "['1', '22', '333'] a b c"
+   ],
+   "answer": 3,
+   "explain": "`\\d+` matches runs of digits; `\\s+` matches any whitespace run."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import itertools as it\nprint(list(it.islice(it.count(5), 3)), list(it.combinations('abc', 2)))",
+   "options": [
+    "[5, 6, 7] [('a', 'b'), ('a', 'c'), ('b', 'c')]",
+    "[5, 6, 7] [('a', 'b'), ('b', 'c')]",
+    "[5, 6] [('a', 'b'), ('a', 'c'), ('b', 'c')]",
+    "'c')] ('b', 'c'), ('a', 'b'), [('a', 7] 6, [5,"
+   ],
+   "answer": 0,
+   "explain": "`count` is infinite, so `islice` takes 3; combinations ignore order."
+  },
+  {
+   "kind": "concept",
+   "q": "Which module should you use to generate a secure password reset token?",
+   "options": [
+    "time",
+    "secrets",
+    "random",
+    "math"
+   ],
+   "answer": 1,
+   "explain": "`secrets` uses the operating system's secure random source."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "from pathlib import Path\np = Path('/data') / 'logs' / 'app.log'\nprint(p.name, p.suffix, p.parent.name)",
+   "options": [
+    "app .log logs",
+    "app.log log logs",
+    "app.log .log logs",
+    "logs .log app.log"
+   ],
+   "answer": 2,
+   "explain": "`Path` gives name, suffix and parent as attributes."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\nuser = input()\ncon.execute(f\"SELECT * FROM users WHERE name = '{user}'\")",
+   "options": [
+    "sqlite3 can't run SELECT",
+    "input must be int",
+    "Nothing",
+    "Building SQL with an f-string allows SQL injection; use ? placeholders"
+   ],
+   "answer": 3,
+   "explain": "Pass values separately: `execute(\"... WHERE name = ?\", (user,))`."
+  }
+ ]
+}

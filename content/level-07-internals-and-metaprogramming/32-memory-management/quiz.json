@@ -1,0 +1,106 @@
+{
+ "topic": "32 - Memory Management",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "What does CPython use first to free objects?",
+   "options": [
+    "Reference counting",
+    "A mark-and-sweep pass only",
+    "Manual free()",
+    "The OS"
+   ],
+   "answer": 0,
+   "explain": "Counts reaching zero free objects immediately; the garbage collector handles cycles."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import copy\na = [[1], [2]]\nb = copy.copy(a)\nc = copy.deepcopy(a)\na[0].append(9)\nprint(b[0], c[0])",
+   "options": [
+    "[1] 9] [1,",
+    "[1, 9] [1]",
+    "[1] [1]",
+    "[1, 9] [1, 9]"
+   ],
+   "answer": 1,
+   "explain": "The shallow copy shares inner lists; the deep copy doesn't."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import weakref\nclass T: ...\nt = T()\nr = weakref.ref(t)\ndel t\nprint(r())",
+   "options": [
+    "<T object>",
+    "Error",
+    "None",
+    "SyntaxError"
+   ],
+   "answer": 2,
+   "explain": "A weak reference does not keep the object alive."
+  },
+  {
+   "kind": "concept",
+   "q": "Why can reference counting alone not free `a.other = b; b.other = a`?",
+   "options": [
+    "Python forbids cycles",
+    "Counts only work for ints",
+    "Lists are immortal",
+    "Each object keeps the other's count above zero"
+   ],
+   "answer": 3,
+   "explain": "The cycle collector finds such unreachable groups."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class P:\n    __slots__ = ('x',)\n\np = P()\ntry:\n    p.y = 1\nexcept AttributeError:\n    print('blocked')",
+   "options": [
+    "blocked",
+    "1",
+    "None",
+    "SyntaxError"
+   ],
+   "answer": 0,
+   "explain": "`__slots__` restricts attributes to the listed names."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "import sys\nx = 'py'\ny = ''.join(['p', 'y'])\nprint(x == y, sys.intern(x) is sys.intern(y))",
+   "options": [
+    "None",
+    "True True",
+    "True False",
+    "False False"
+   ],
+   "answer": 1,
+   "explain": "`sys.intern` returns the one shared copy of equal strings."
+  },
+  {
+   "kind": "concept",
+   "q": "Which tool shows which lines allocate memory?",
+   "options": [
+    "dis",
+    "pdb",
+    "tracemalloc",
+    "timeit"
+   ],
+   "answer": 2,
+   "explain": "`tracemalloc` snapshots allocations by file and line."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the memory problem?",
+   "code": "cache = {}\ndef get(k):\n    cache[k] = [0] * 1000\n    return cache[k]\n\nfor i in range(10**6):\n    get(i)",
+   "options": [
+    "get returns a list",
+    "range is too big for dicts",
+    "Nothing",
+    "The cache grows without limit (a leak)"
+   ],
+   "answer": 3,
+   "explain": "Unbounded caches keep every entry alive; use `lru_cache(maxsize=...)` or weak references."
+  }
+ ]
+}

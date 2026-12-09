@@ -1,0 +1,32 @@
+{
+ "n": 38,
+ "name": "Concurrent Execution and Advanced Execution",
+ "title": "38 - Concurrent Execution and Advanced Execution",
+ "intro": "concurrent.futures, subprocesses, signals, scheduling and choosing a concurrency model.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-concurrent-futures.md",
+    "02-executors.md",
+    "03-futures.md",
+    "04-callbacks.md",
+    "05-as-completed.md",
+    "06-wait.md",
+    "07-submit.md",
+    "08-map.md",
+    "09-cpu-bound-tasks.md",
+    "10-i-o-bound-tasks.md",
+    "11-gil-impact.md",
+    "12-free-threaded-execution.md",
+    "13-multiple-interpreters.md",
+    "14-subprocess.md",
+    "15-process-communication.md",
+    "16-signals.md",
+    "17-scheduling.md",
+    "18-sched-module.md",
+    "19-queue-module.md"
+   ]
+  }
+ ]
+}

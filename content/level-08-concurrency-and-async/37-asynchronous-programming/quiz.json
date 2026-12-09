@@ -1,0 +1,107 @@
+{
+ "topic": "37 - Asynchronous Programming",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import asyncio\nasync def f(): return 7\nc = f()\nprint(type(c).__name__)\nprint(asyncio.run(c))",
+   "options": [
+    "function\n7",
+    "coroutine\n7",
+    "int\n7",
+    "7\ncoroutine"
+   ],
+   "answer": 1,
+   "explain": "Calling an `async def` function returns a coroutine object; running it gives the result."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import asyncio\nasync def job(n):\n    await asyncio.sleep(0.01 * (3 - n))\n    return n\nasync def main():\n    print(await asyncio.gather(job(1), job(2), job(3)))\nasyncio.run(main())",
+   "options": [
+    "[2, 3, 1]",
+    "3] 2, [1,",
+    "[1, 2, 3]",
+    "[3, 2, 1]"
+   ],
+   "answer": 2,
+   "explain": "`gather` returns results in argument order, not completion order."
+  },
+  {
+   "kind": "concept",
+   "q": "Why is `time.sleep()` bad inside a coroutine?",
+   "options": [
+    "It is deprecated",
+    "It raises an error",
+    "It sleeps forever",
+    "It blocks the whole event loop"
+   ],
+   "answer": 3,
+   "explain": "Use `await asyncio.sleep()` so other tasks can run."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import asyncio\nasync def main():\n    try:\n        async with asyncio.timeout(0.02):\n            await asyncio.sleep(1)\n    except TimeoutError:\n        print('timeout')\nasyncio.run(main())",
+   "options": [
+    "timeout",
+    "SyntaxError",
+    "None",
+    "Nothing is printed"
+   ],
+   "answer": 0,
+   "explain": "`asyncio.timeout` (3.11+) cancels the block and raises `TimeoutError`."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "import asyncio\nasync def gen():\n    for i in range(3):\n        yield i\nasync def main():\n    print([x async for x in gen()])\nasyncio.run(main())",
+   "options": [
+    "<async_generator>",
+    "[0, 1, 2]",
+    "TypeError",
+    "2] 1, [0,"
+   ],
+   "answer": 1,
+   "explain": "An async comprehension collects the items of an async generator."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `asyncio.TaskGroup` do when one task fails?",
+   "options": [
+    "Restarts the task",
+    "Hangs",
+    "Cancels the others and raises an ExceptionGroup",
+    "Ignores the failure"
+   ],
+   "answer": 2,
+   "explain": "It provides structured concurrency: no task outlives the block."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import asyncio\nasync def main():\n    sem = asyncio.Semaphore(2)\n    active = peak = 0\n    async def job():\n        nonlocal active, peak\n        async with sem:\n            active += 1\n            peak = max(peak, active)\n            await asyncio.sleep(0.01)\n            active -= 1\n    await asyncio.gather(*(job() for _ in range(5)))\n    print(peak)\nasyncio.run(main())",
+   "options": [
+    "5",
+    "1",
+    "None",
+    "2"
+   ],
+   "answer": 3,
+   "explain": "The semaphore allows at most two tasks inside at once."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "import asyncio\nasync def hello(): return 'hi'\nasync def main():\n    result = hello()\n    print(result.upper())\nasyncio.run(main())",
+   "options": [
+    "hello() was not awaited, so result is a coroutine object",
+    "upper doesn't exist",
+    "main can't be async",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "Write `await hello()`."
+  }
+ ]
+}

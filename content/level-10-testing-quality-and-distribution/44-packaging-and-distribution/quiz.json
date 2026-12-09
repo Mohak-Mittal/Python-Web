@@ -1,0 +1,105 @@
+{
+ "topic": "44 - Packaging and Distribution",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "What is a wheel (`.whl`)?",
+   "options": [
+    "A pre-built package that pip can install without compiling",
+    "A source archive",
+    "A virtual environment",
+    "A lock file"
+   ],
+   "answer": 0,
+   "explain": "An sdist is source; a wheel is ready to install."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import tomllib\ncfg = tomllib.loads('[project]\\nname = \"demo\"\\nversion = \"1.2.0\"')\nprint(cfg['project']['name'], cfg['project']['version'])",
+   "options": [
+    "1.2.0 demo",
+    "demo 1.2.0",
+    "name version",
+    "project demo"
+   ],
+   "answer": 1,
+   "explain": "`tomllib` parses TOML into dicts."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print((1, 10) > (1, 9), '1.10' > '1.9')",
+   "options": [
+    "True True",
+    "False False",
+    "True False",
+    "False True"
+   ],
+   "answer": 2,
+   "explain": "Compare versions as number tuples, not text: '1.10' sorts before '1.9' as a string."
+  },
+  {
+   "kind": "concept",
+   "q": "Which file configures a modern Python project's metadata and build system?",
+   "options": [
+    "setup.exe",
+    "requirements.json",
+    "package.py",
+    "pyproject.toml"
+   ],
+   "answer": 3,
+   "explain": "PEP 621 and PEP 517 standardised it."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `pip install -e .` do?",
+   "options": [
+    "Links the project folder so code changes apply without reinstalling",
+    "Downloads from PyPI",
+    "Builds a wheel only",
+    "Deletes the project"
+   ],
+   "answer": 0,
+   "explain": "It makes an editable (development) install."
+  },
+  {
+   "kind": "concept",
+   "q": "What does a change from 1.4.2 to 2.0.0 signal in semantic versioning?",
+   "options": [
+    "A security patch",
+    "A breaking change",
+    "A bug fix",
+    "A new feature only"
+   ],
+   "answer": 1,
+   "explain": "MAJOR for breaking changes, MINOR for features, PATCH for fixes."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def bump(v):\n    a, b, c = map(int, v.split('.'))\n    return f'{a}.{b}.{c + 1}'\nprint(bump('1.4.9'))",
+   "options": [
+    "1.5.0",
+    "1.4.91",
+    "1.4.10",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "Parts are numbers: 9 + 1 is 10 (strings would break this)."
+  },
+  {
+   "kind": "bug",
+   "q": "Why is `sudo pip install` discouraged?",
+   "code": "sudo pip install requests",
+   "options": [
+    "pip can't run as root",
+    "requests needs sudo",
+    "Nothing",
+    "It can damage the system Python; use a virtual environment"
+   ],
+   "answer": 3,
+   "explain": "Isolate each project with `python -m venv`."
+  }
+ ]
+}

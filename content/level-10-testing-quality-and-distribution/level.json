@@ -1,0 +1,18 @@
+{
+ "n": 10,
+ "name": "Testing, Quality & Distribution",
+ "fullName": "Level 10 - Testing Quality and Distribution",
+ "emoji": "🧪",
+ "world": "Quality Lab",
+ "color": "#fb923c",
+ "tagline": "Debug, test, lint, package, ship and write secure Python.",
+ "overview": "Debug, test, polish and ship Python code safely.",
+ "objectives": [
+  "Debug with pdb, tracebacks and logging",
+  "Write tests with unittest, mock and pytest",
+  "Apply PEP conventions and quality tooling",
+  "Package and publish distributions",
+  "Apply secure-coding practices"
+ ],
+ "prerequisites": "Completion of Level 09 - Standard Library."
+}

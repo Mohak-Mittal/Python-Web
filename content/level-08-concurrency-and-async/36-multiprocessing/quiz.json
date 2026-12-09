@@ -1,0 +1,104 @@
+{
+ "topic": "36 - Multiprocessing",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "Why can multiprocessing speed up CPU-bound code?",
+   "options": [
+    "Each process has its own interpreter and GIL",
+    "Processes share one GIL",
+    "It compiles code to C",
+    "It uses fewer cores"
+   ],
+   "answer": 0,
+   "explain": "Separate processes can run on separate cores at the same time."
+  },
+  {
+   "kind": "concept",
+   "q": "Why must process-starting code be under `if __name__ == '__main__':`?",
+   "options": [
+    "It prevents imports",
+    "With spawn, children re-import the module and would start processes again",
+    "It makes it faster",
+    "Python requires it for all scripts"
+   ],
+   "answer": 1,
+   "explain": "Without the guard, spawn-based platforms can recurse endlessly."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import pickle\ntry:\n    pickle.dumps(lambda x: x)\nexcept Exception as e:\n    print(type(e).__name__)",
+   "options": [
+    "TypeError",
+    "None",
+    "PicklingError",
+    "SyntaxError"
+   ],
+   "answer": 2,
+   "explain": "Lambdas can't be pickled, so they can't be sent to worker processes under spawn."
+  },
+  {
+   "kind": "concept",
+   "q": "Which is the fastest way to share a large array between processes?",
+   "options": [
+    "Sending it through a Queue",
+    "Writing it to a text file",
+    "Pickling it each time",
+    "Shared memory"
+   ],
+   "answer": 3,
+   "explain": "Shared memory avoids copying and pickling."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import multiprocessing as mp\nprint('spawn' in mp.get_all_start_methods())",
+   "options": [
+    "True",
+    "False",
+    "None",
+    "SyntaxError"
+   ],
+   "answer": 0,
+   "explain": "`spawn` is available on every platform."
+  },
+  {
+   "kind": "concept",
+   "q": "What does the `forkserver` start method do?",
+   "options": [
+    "Runs without pickling",
+    "Forks children from a clean helper process",
+    "Forks the parent directly",
+    "Starts threads"
+   ],
+   "answer": 1,
+   "explain": "It combines fork's speed with spawn's clean state."
+  },
+  {
+   "kind": "concept",
+   "q": "Which structure gives a dict shared across processes?",
+   "options": [
+    "threading.local()",
+    "set()",
+    "multiprocessing.Manager().dict()",
+    "A normal dict"
+   ],
+   "answer": 2,
+   "explain": "A Manager hosts shared objects and hands out proxies."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "from multiprocessing import Pool\nwith Pool(2) as p:\n    print(p.map(lambda x: x * 2, [1, 2, 3]))",
+   "options": [
+    "Pool needs 3 workers",
+    "map needs a tuple",
+    "Nothing",
+    "Lambdas can't be pickled for the workers"
+   ],
+   "answer": 3,
+   "explain": "Use a named top-level function (and the main guard)."
+  }
+ ]
+}

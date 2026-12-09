@@ -12,7 +12,7 @@ tags: []
 
 > 🐍 **Fun fact:** Python is named after *Monty Python's Flying Circus*. The docs are full of spam, eggs and silly walks for a reason.
 
-The course has **6 worlds** on a map, from Foundations to Advanced Language Features, with **29 topics** and one bite-sized note for every concept, function, method and operator. Nothing is locked, so jump to whatever you need today.
+The course has **10 worlds** on a map, from Foundations to Testing, Quality and Distribution, with **45 topics** and one bite-sized note for every concept, function, method and operator. Nothing is locked, so jump to whatever you need today.
 
 ---
 

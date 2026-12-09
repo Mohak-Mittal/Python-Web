@@ -1,0 +1,41 @@
+{
+ "n": 34,
+ "name": "Metaprogramming and Dynamic Programming",
+ "title": "34 - Metaprogramming and Dynamic Programming",
+ "intro": "Dynamic code, introspection, metaclasses and class-creation hooks.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-metaprogramming.md",
+    "02-dynamic-code-execution.md",
+    "03-dynamic-class-creation.md",
+    "04-dynamic-attribute-creation.md",
+    "05-dynamic-method-creation.md",
+    "06-getattr.md",
+    "07-setattr.md",
+    "08-delattr.md",
+    "09-globals.md",
+    "10-locals.md",
+    "11-vars.md",
+    "12-dir.md",
+    "13-type-for-dynamic-classes.md",
+    "14-exec.md",
+    "15-eval.md",
+    "16-compile.md",
+    "17-decorator-based-metaprogramming.md",
+    "18-descriptor-based-metaprogramming.md",
+    "19-metaclasses.md",
+    "20-type-as-a-metaclass.md",
+    "21-new-in-metaclasses.md",
+    "22-init-subclass.md",
+    "23-set-name.md",
+    "24-prepare.md",
+    "25-class-getitem.md",
+    "26-mro-entries.md",
+    "27-class-creation-hooks.md",
+    "28-types-module.md"
+   ]
+  }
+ ]
+}

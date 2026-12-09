@@ -1,0 +1,41 @@
+{
+ "n": 35,
+ "name": "Threading",
+ "title": "35 - Threading",
+ "intro": "Threads, synchronisation primitives, thread safety and thread pools.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-concurrency.md",
+    "02-parallelism-versus-concurrency.md",
+    "03-processes-versus-threads.md",
+    "04-multithreading.md",
+    "05-threading-module.md",
+    "06-creating-threads.md",
+    "07-starting-threads.md",
+    "08-joining-threads.md",
+    "09-thread-lifecycle.md",
+    "10-daemon-threads.md",
+    "11-thread-names.md",
+    "12-thread-identification.md",
+    "13-race-conditions.md",
+    "14-thread-safety.md",
+    "15-critical-sections.md",
+    "16-locks.md",
+    "17-rlock.md",
+    "18-semaphores.md",
+    "19-events.md",
+    "20-conditions.md",
+    "21-barriers.md",
+    "22-thread-local-storage.md",
+    "23-threading-local.md",
+    "24-deadlocks.md",
+    "25-starvation.md",
+    "26-synchronization.md",
+    "27-thread-pools.md",
+    "28-threadpoolexecutor.md"
+   ]
+  }
+ ]
+}

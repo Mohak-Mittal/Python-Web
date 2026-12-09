@@ -1,6 +1,6 @@
 # 🐍 Python Quest
 
-An interactive, game-style Python course: **Levels 1-6: 29 topics, 875 bite-sized notes, 232 quiz questions**, runnable code in the browser, boss battles, flashcards, XP, ranks and streaks. From your first `print()` to decorators and type hints.
+An interactive, game-style Python course: **Levels 1-10: 45 topics, 1387 bite-sized notes, 360 quiz questions**, runnable code in the browser, boss battles, flashcards, XP, ranks and streaks. From your first `print()` to metaclasses and memory internals.
 
 Pure static site (HTML + CSS + vanilla JS). No build step, no server, no framework.
 
@@ -80,8 +80,8 @@ In your browser's `localStorage` (key `pyquest.v1`). Use **Trophies → Export b
 
 ## Credits
 
-Curriculum structure and Levels 01-05 study notes come from the *Core Python* vault supplied with this project. Level 06 notes, all quizzes, the study guide and the website were written for Python Quest. Libraries: marked (MIT), highlight.js (BSD-3), Pyodide (MPL-2.0). Fonts: Fredoka, Nunito, JetBrains Mono (SIL OFL).
+Curriculum structure and Levels 01-05 study notes come from the *Core Python* vault supplied with this project. Levels 06-010 notes, all quizzes, the study guide and the website were written for Python Quest. Libraries: marked (MIT), highlight.js (BSD-3), Pyodide (MPL-2.0). Fonts: Fredoka, Nunito, JetBrains Mono (SIL OFL).
 
 ## Adding more levels later
 
-Add `content/level-07-.../level.json`, plus topic folders with `topic.json`, notes and an optional `quiz.json`, following the Levels 1-6 layout. Then run `python tools/build.py` to regenerate `data/`, and commit. Notes you want to announce before they are written can be marked `soon: 1` in their frontmatter, and they show as "coming soon".
+Add `content/level-010-.../level.json`, plus topic folders with `topic.json`, notes and an optional `quiz.json`, following the Levels 1-10 layout. Then run `python tools/build.py` to regenerate `data/`, and commit. Notes you want to announce before they are written can be marked `soon: 1` in their frontmatter, and they show as "coming soon".

@@ -1,0 +1,39 @@
+{
+ "n": 44,
+ "name": "Packaging and Distribution",
+ "title": "44 - Packaging and Distribution",
+ "intro": "Building, versioning, publishing and installing Python distributions.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-python-packages.md",
+    "02-package-structure.md",
+    "03-source-distributions.md",
+    "04-wheels.md",
+    "05-pyproject-toml.md",
+    "06-build-backends.md",
+    "07-package-metadata.md",
+    "08-dependencies.md",
+    "09-version-management.md",
+    "10-semantic-versioning.md",
+    "11-pip.md",
+    "12-venv.md",
+    "13-ensurepip.md",
+    "14-setuptools.md",
+    "15-build.md",
+    "16-wheel.md",
+    "17-twine.md",
+    "18-pypi.md",
+    "19-publishing-packages.md",
+    "20-local-installation.md",
+    "21-editable-installations.md",
+    "22-dependency-conflicts.md",
+    "23-lock-files.md",
+    "24-import-package-versus-distribution.md",
+    "25-entry-points.md",
+    "26-deployment.md"
+   ]
+  }
+ ]
+}

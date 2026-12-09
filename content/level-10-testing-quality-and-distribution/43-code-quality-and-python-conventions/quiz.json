@@ -1,0 +1,104 @@
+{
+ "topic": "43 - Code Quality and Python Conventions",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "Which naming style does PEP 8 recommend for functions and variables?",
+   "options": [
+    "camelCase",
+    "PascalCase",
+    "UPPER_CASE",
+    "snake_case"
+   ],
+   "answer": 3,
+   "explain": "Classes use PascalCase and constants use UPPER_CASE."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `int | None` mean in a type hint (PEP 604)?",
+   "options": [
+    "Either an int or None",
+    "Bitwise OR",
+    "Both an int and None",
+    "An int that must be 0"
+   ],
+   "answer": 0,
+   "explain": "It is the same as `Optional[int]`."
+  },
+  {
+   "kind": "concept",
+   "q": "Which PEP lists the 'Zen of Python'?",
+   "options": [
+    "PEP 484",
+    "PEP 20",
+    "PEP 8",
+    "PEP 257"
+   ],
+   "answer": 1,
+   "explain": "You can read it with `import this`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def f(x: int) -> str:\n    return str(x)\nprint(f.__annotations__)",
+   "options": [
+    "{}",
+    "'str'>} <class 'return': 'int'>, <class {'x':",
+    "{'x': <class 'int'>, 'return': <class 'str'>}",
+    "{'x': int}"
+   ],
+   "answer": 2,
+   "explain": "Hints are stored in `__annotations__` but never enforced."
+  },
+  {
+   "kind": "concept",
+   "q": "What does DRY stand for?",
+   "options": [
+    "Do Run Yearly",
+    "Data Is Reusable",
+    "Debug, Run, Yield",
+    "Don't Repeat Yourself"
+   ],
+   "answer": 3,
+   "explain": "Each piece of knowledge should live in one place."
+  },
+  {
+   "kind": "concept",
+   "q": "What is the job of a formatter such as `black`?",
+   "options": [
+    "Rewrite code into one consistent style automatically",
+    "Find type errors",
+    "Run the tests",
+    "Make code faster"
+   ],
+   "answer": 0,
+   "explain": "Linters find problems; formatters fix layout."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import math\ndef circle_area(r): return math.pi * r ** 2\nprint(round(circle_area(2), 3))",
+   "options": [
+    "6.283",
+    "12.566",
+    "12.0",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "Reusing one function keeps the logic DRY: pi times 4."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the style problem?",
+   "code": "def add_item(item, items=[]):\n    items.append(item)\n    return items",
+   "options": [
+    "items needs a type",
+    "Nothing",
+    "A mutable default argument is shared between calls",
+    "Functions can't take lists"
+   ],
+   "answer": 2,
+   "explain": "Use `items=None` and create a new list inside."
+  }
+ ]
+}

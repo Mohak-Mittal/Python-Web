@@ -1,0 +1,18 @@
+{
+ "n": 7,
+ "name": "Internals & Metaprogramming",
+ "fullName": "Level 07 - Internals and Metaprogramming",
+ "emoji": "🧬",
+ "world": "Internals Caverns",
+ "color": "#fb7185",
+ "tagline": "Peek under the hood: data model, memory, the interpreter and metaclasses.",
+ "overview": "Look beneath the surface: the object model, memory management, the interpreter, and metaprogramming.",
+ "objectives": [
+  "Use modern syntax: assignment expressions, pattern matching, advanced unpacking and type parameter syntax",
+  "Explain descriptors, attribute lookup and method binding",
+  "Understand reference counting and garbage collection",
+  "Read bytecode and understand the execution pipeline",
+  "Use metaclasses and dynamic code generation responsibly"
+ ],
+ "prerequisites": "Completion of Level 06 - Advanced Language Features."
+}

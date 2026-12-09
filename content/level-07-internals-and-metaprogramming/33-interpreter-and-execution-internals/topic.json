@@ -1,0 +1,40 @@
+{
+ "n": 33,
+ "name": "Interpreter and Execution Internals",
+ "title": "33 - Interpreter and Execution Internals",
+ "intro": "How source code becomes bytecode and runs: compiler, frames, the VM, the AST and the GIL.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-python-execution.md",
+    "02-compilation.md",
+    "03-bytecode.md",
+    "04-code-objects.md",
+    "05-frames.md",
+    "06-execution-frames.md",
+    "07-call-stack.md",
+    "08-python-virtual-machine.md",
+    "09-cpython-architecture.md",
+    "10-python-compiler.md",
+    "11-bytecode-instructions.md",
+    "12-dis-module.md",
+    "13-compile.md",
+    "14-ast.md",
+    "15-ast-module.md",
+    "16-tokenization.md",
+    "17-parsing.md",
+    "18-symbol-tables.md",
+    "19-symtable-module.md",
+    "20-import-and-execution-process.md",
+    "21-interpreter-startup.md",
+    "22-interpreter-shutdown.md",
+    "23-runtime.md",
+    "24-global-interpreter-lock.md",
+    "25-gil.md",
+    "26-free-threaded-python.md",
+    "27-cpython-versus-pypy.md"
+   ]
+  }
+ ]
+}

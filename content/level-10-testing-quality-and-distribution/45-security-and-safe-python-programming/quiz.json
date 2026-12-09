@@ -1,0 +1,105 @@
+{
+ "topic": "45 - Security and Safe Python Programming",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "How do you prevent SQL injection?",
+   "options": [
+    "Convert input to lowercase",
+    "Use parameterised queries with placeholders",
+    "Remove quotes from input",
+    "Use f-strings"
+   ],
+   "answer": 1,
+   "explain": "Pass values separately: `execute('... WHERE name = ?', (name,))`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute('CREATE TABLE u(n TEXT)')\ncon.execute('INSERT INTO u VALUES (?)', ('ada',))\nevil = \"x' OR '1'='1\"\nprint(len(con.execute('SELECT n FROM u WHERE n = ?', (evil,)).fetchall()))",
+   "options": [
+    "2",
+    "None",
+    "0",
+    "1"
+   ],
+   "answer": 2,
+   "explain": "With a parameter the whole string is treated as one value, so nothing matches."
+  },
+  {
+   "kind": "concept",
+   "q": "Which is safe to run on untrusted pickled data?",
+   "options": [
+    "pickle.loads with a try/except",
+    "pickle.loads inside a thread",
+    "pickle.loads after json.dumps",
+    "Nothing: never unpickle untrusted data"
+   ],
+   "answer": 3,
+   "explain": "Unpickling can execute arbitrary code."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import hmac, hashlib\ntag = hmac.new(b'k', b'msg', hashlib.sha256).hexdigest()\nprint(hmac.compare_digest(tag, hmac.new(b'k', b'msg', hashlib.sha256).hexdigest()), hmac.compare_digest(tag, hmac.new(b'k', b'other', hashlib.sha256).hexdigest()))",
+   "options": [
+    "True False",
+    "False True",
+    "True True",
+    "False False"
+   ],
+   "answer": 0,
+   "explain": "Same key and message give the same tag; a changed message gives another."
+  },
+  {
+   "kind": "concept",
+   "q": "Which module should generate password-reset tokens?",
+   "options": [
+    "time",
+    "secrets",
+    "random",
+    "math"
+   ],
+   "answer": 1,
+   "explain": "`random` is predictable; `secrets` is cryptographically secure."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import random\nrandom.seed(5); a = [random.randint(0, 9) for _ in range(4)]\nrandom.seed(5); b = [random.randint(0, 9) for _ in range(4)]\nprint(a == b)",
+   "options": [
+    "None",
+    "SyntaxError",
+    "True",
+    "False"
+   ],
+   "answer": 2,
+   "explain": "The same seed gives the same sequence, which is why `random` is not secure."
+  },
+  {
+   "kind": "concept",
+   "q": "What is wrong with `requests.get(url, verify=False)` in production?",
+   "options": [
+    "It makes requests slower",
+    "It is deprecated",
+    "It returns bytes",
+    "It disables certificate checks, enabling impersonation"
+   ],
+   "answer": 3,
+   "explain": "Fix the certificate chain instead."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the security bug?",
+   "code": "import subprocess\nfilename = input()\nsubprocess.run(f'ls {filename}', shell=True)",
+   "options": [
+    "User text goes into a shell command (command injection); pass a list without shell=True",
+    "ls is not allowed",
+    "input returns bytes",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "Use `subprocess.run(['ls', filename])`."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "n": 8,
+ "name": "Concurrency & Async",
+ "fullName": "Level 08 - Concurrency and Asynchronous Python",
+ "emoji": "⚡",
+ "world": "Async Skyway",
+ "color": "#facc15",
+ "tagline": "Threads, processes and asyncio: do many things at once, safely.",
+ "overview": "Run work concurrently with threads, processes and asyncio, and know when each is appropriate.",
+ "objectives": [
+  "Write thread-safe code with proper synchronisation",
+  "Use multiprocessing and inter-process communication",
+  "Write asyncio programs with tasks and task groups",
+  "Choose between I/O-bound and CPU-bound strategies"
+ ],
+ "prerequisites": "Completion of Level 07 - Internals and Metaprogramming."
+}

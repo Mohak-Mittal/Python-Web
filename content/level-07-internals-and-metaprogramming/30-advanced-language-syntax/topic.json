@@ -1,0 +1,28 @@
+{
+ "n": 30,
+ "name": "Advanced Language Syntax",
+ "title": "30 - Advanced Language Syntax",
+ "intro": "Modern Python syntax in depth: assignment expressions, structural pattern matching, advanced unpacking, positional-only and keyword-only parameters, annotations, type parameter syntax, and how decorators and class bodies execute.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-assignment-expressions.md",
+    "02-structural-pattern-matching.md",
+    "03-advanced-unpacking.md",
+    "04-starred-assignment-targets.md",
+    "05-positional-only-parameters.md",
+    "06-keyword-only-parameters.md",
+    "07-function-annotations.md",
+    "08-class-annotations.md",
+    "09-type-parameter-syntax.md",
+    "10-generic-functions-and-classes.md",
+    "11-type-parameter-defaults.md",
+    "12-type-aliases-using-type.md",
+    "13-decorator-evaluation-order.md",
+    "14-class-definition-execution.md",
+    "15-metaprogramming-basics.md"
+   ]
+  }
+ ]
+}

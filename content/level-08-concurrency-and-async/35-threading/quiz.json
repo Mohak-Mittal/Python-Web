@@ -1,0 +1,107 @@
+{
+ "topic": "35 - Threading",
+ "questions": [
+  {
+   "kind": "concept",
+   "q": "Why don't threads speed up CPU-bound Python code in standard CPython?",
+   "options": [
+    "Threads can't use memory",
+    "Python has no threads",
+    "Threads are always slower for I/O",
+    "The GIL lets only one thread run Python bytecode at a time"
+   ],
+   "answer": 3,
+   "explain": "Threads help while waiting on I/O, but CPU work is serialised by the GIL."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import threading\nout = []\nt = threading.Thread(target=out.append, args=('hi',))\nt.start()\nt.join()\nprint(out)",
+   "options": [
+    "['hi']",
+    "SyntaxError",
+    "[]",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "`join()` waits for the thread, so the append has happened."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import threading\nlock = threading.Lock()\nprint(lock.acquire(), lock.acquire(blocking=False), lock.locked())",
+   "options": [
+    "True True True",
+    "True False True",
+    "True False False",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "A plain Lock can't be taken twice; the non-blocking second attempt returns False."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "import threading\nt = threading.Thread(target=lambda: None)\nprint(t.is_alive())\nt.start(); t.join()\nprint(t.is_alive())",
+   "options": [
+    "False\nTrue",
+    "None",
+    "False\nFalse",
+    "True\nFalse"
+   ],
+   "answer": 2,
+   "explain": "A thread is alive only between start() and the end of its function."
+  },
+  {
+   "kind": "concept",
+   "q": "What is a race condition?",
+   "options": [
+    "A fast algorithm",
+    "A kind of lock",
+    "A thread that never ends",
+    "A bug where the result depends on the timing of threads sharing data"
+   ],
+   "answer": 3,
+   "explain": "`count += 1` is read-modify-write, so unprotected threads can lose updates."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "import threading\nrl = threading.RLock()\nwith rl:\n    with rl:\n        print('re-entered')",
+   "options": [
+    "re-entered",
+    "None",
+    "Deadlock",
+    "RuntimeError"
+   ],
+   "answer": 0,
+   "explain": "An RLock can be re-acquired by the thread that holds it."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "from concurrent.futures import ThreadPoolExecutor\nwith ThreadPoolExecutor(3) as ex:\n    print(list(ex.map(lambda n: n * 2, [1, 2, 3])))",
+   "options": [
+    "[1, 2, 3]",
+    "[2, 4, 6]",
+    "[6, 4, 2]",
+    "6] 4, [2,"
+   ],
+   "answer": 1,
+   "explain": "`map` returns results in input order."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "import threading\ndef work(x): print(x)\nt = threading.Thread(target=work('hi'))\nt.start()",
+   "options": [
+    "start needs an argument",
+    "Nothing",
+    "It calls work immediately and passes None as the target; use target=work, args=('hi',)",
+    "Threads can't print"
+   ],
+   "answer": 2,
+   "explain": "Passing `work('hi')` runs it in the main thread and hands the result (`None`) to Thread."
+  }
+ ]
+}

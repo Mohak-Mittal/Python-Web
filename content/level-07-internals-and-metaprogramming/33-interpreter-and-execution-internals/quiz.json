@@ -1,0 +1,106 @@
+{
+ "topic": "33 - Interpreter and Execution Internals",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "code = compile('2 + 3', '<s>', 'eval')\nprint(eval(code))",
+   "options": [
+    "2 + 3",
+    "5",
+    "None",
+    "SyntaxError"
+   ],
+   "answer": 1,
+   "explain": "`compile` builds a code object that `eval` can run."
+  },
+  {
+   "kind": "concept",
+   "q": "What does the `dis` module show?",
+   "options": [
+    "Network packets",
+    "Type hints",
+    "Bytecode instructions",
+    "Memory usage"
+   ],
+   "answer": 2,
+   "explain": "`dis.dis(func)` disassembles a function into bytecode."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "import ast\ntree = ast.parse('x = 1 + 2')\nprint(type(tree.body[0]).__name__)",
+   "options": [
+    "Expr",
+    "Module",
+    "None",
+    "Assign"
+   ],
+   "answer": 3,
+   "explain": "The module body holds one `Assign` node."
+  },
+  {
+   "kind": "concept",
+   "q": "What does the GIL do in CPython?",
+   "options": [
+    "Lets only one thread run Python bytecode at a time",
+    "Compiles code",
+    "Frees memory",
+    "Locks files"
+   ],
+   "answer": 0,
+   "explain": "It makes CPython threads unhelpful for CPU-bound code (a free-threaded build exists from 3.13)."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "def f(a, b):\n    c = a + b\n    return c\n\nprint(f.__code__.co_varnames, f.__code__.co_argcount)",
+   "options": [
+    "('a', 'b') 2",
+    "('a', 'b', 'c') 2",
+    "('c',) 1",
+    "2 'c') 'b', ('a',"
+   ],
+   "answer": 1,
+   "explain": "A code object lists local names and the argument count."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "import sys\ndef f():\n    return sys._getframe().f_code.co_name\n\nprint(f())",
+   "options": [
+    "_getframe",
+    "None",
+    "f",
+    "<module>"
+   ],
+   "answer": 2,
+   "explain": "A frame records the running code object and its name."
+  },
+  {
+   "kind": "concept",
+   "q": "What are the stages from source to execution?",
+   "options": [
+    "Execute, then compile",
+    "Parse, link, load",
+    "Compile to machine code first",
+    "Tokenize, parse, compile to bytecode, execute in the VM"
+   ],
+   "answer": 3,
+   "explain": "CPython compiles to bytecode and interprets it."
+  },
+  {
+   "kind": "bug",
+   "q": "What is wrong with relying on this?",
+   "code": "import sys\nprint(sys.getrefcount([]) == 1)",
+   "options": [
+    "getrefcount always adds a temporary reference, so exact numbers are unreliable",
+    "sys has no such function",
+    "Lists can't be counted",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "Counts include the call's own reference and vary by version."
+  }
+ ]
+}

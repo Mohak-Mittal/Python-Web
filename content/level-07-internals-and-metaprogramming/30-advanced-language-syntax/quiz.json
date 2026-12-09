@@ -1,0 +1,107 @@
+{
+ "topic": "30 - Advanced Language Syntax",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "data = [3, 8, 1]\nif (n := len(data)) > 2:\n    print(n)",
+   "options": [
+    "True",
+    "2",
+    "3",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "`:=` assigns and returns the value in one expression."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "def kind(p):\n    match p:\n        case (0, 0): return 'origin'\n        case (x, 0): return f'x-axis {x}'\n        case (_, _): return 'plane'\n\nprint(kind((5, 0)), kind((1, 2)))",
+   "options": [
+    "plane plane",
+    "plane 5 x-axis",
+    "origin plane",
+    "x-axis 5 plane"
+   ],
+   "answer": 3,
+   "explain": "Cases are tried top to bottom; the first match wins and captures variables."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "first, *rest = [1, 2, 3, 4]\nprint(first, rest)",
+   "options": [
+    "1 [2, 3, 4]",
+    "1 (2, 3, 4)",
+    "[1] [2, 3, 4]",
+    "4] 3, [2, 1"
+   ],
+   "answer": 0,
+   "explain": "A starred target collects the leftovers into a list."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `/` in `def f(a, b, /, c):` mean?",
+   "options": [
+    "Division",
+    "a and b are positional-only",
+    "a and b are keyword-only",
+    "c is required"
+   ],
+   "answer": 1,
+   "explain": "Parameters before `/` can't be passed by name."
+  },
+  {
+   "kind": "output",
+   "q": "What happens here?",
+   "code": "def f(a, *, b): return a + b\ntry:\n    f(1, 2)\nexcept TypeError as e:\n    print('TypeError')",
+   "options": [
+    "3",
+    "None",
+    "TypeError",
+    "SyntaxError"
+   ],
+   "answer": 2,
+   "explain": "`b` after `*` is keyword-only, so `f(1, b=2)` is required."
+  },
+  {
+   "kind": "concept",
+   "q": "Which Python version introduced `def f[T](x: T) -> T` syntax?",
+   "options": [
+    "3.8",
+    "3.10",
+    "3.6",
+    "3.12"
+   ],
+   "answer": 3,
+   "explain": "PEP 695 added type parameter syntax in 3.12."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "def a(f): print('a'); return f\ndef b(f): print('b'); return f\n\n@a\n@b\ndef g(): pass",
+   "options": [
+    "b\na",
+    "a\nb",
+    "a",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "Decorators are applied bottom-up, so `b` runs first."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "def total(items):\n    return sum(items)\nprint(total(1, 2, 3))",
+   "options": [
+    "Nothing",
+    "total takes one argument; it needs *items or a list",
+    "sum can't add ints",
+    "print needs a comma"
+   ],
+   "answer": 1,
+   "explain": "Passing three positional arguments to a one-parameter function raises `TypeError`."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "topic": "39 - Built-in Functions, Constants, Exceptions and Types",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print(round(2.5), round(3.5), round(-0.5))",
+   "options": [
+    "3 4 -1",
+    "2 4 -1",
+    "0 4 2",
+    "2 4 0"
+   ],
+   "answer": 3,
+   "explain": "Python rounds ties to the nearest even number (banker's rounding); -0.5 rounds to 0."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print(divmod(17, 5), divmod(-17, 5))",
+   "options": [
+    "(3, 2) (-4, 3)",
+    "3) (-4, 2) (3,",
+    "(3, 2) (-3, -2)",
+    "(3, 2) (-4, -3)"
+   ],
+   "answer": 0,
+   "explain": "Floor division rounds toward negative infinity, so the remainder takes the divisor's sign."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print(all([]), any([]), all([1, 0]), any([0, 2]))",
+   "options": [
+    "False False False True",
+    "True False False True",
+    "True True False True",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "`all` of nothing is True; `any` of nothing is False."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "print(list(zip('abc', [1, 2])), dict(zip('ab', [1, 2])))",
+   "options": [
+    "[('a', 1), ('b', 2)] [('a', 1), ('b', 2)]",
+    "2} 'b': 1, {'a': 2)] ('b', 1), [('a',",
+    "[('a', 1), ('b', 2)] {'a': 1, 'b': 2}",
+    "[('a', 1), ('b', 2), ('c', None)] {'a': 1, 'b': 2}"
+   ],
+   "answer": 2,
+   "explain": "`zip` stops at the shortest input."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "print(max(['bb', 'a', 'ccc'], key=len), min([], default='none'))",
+   "options": [
+    "bb none",
+    "ccc 0",
+    "none ccc",
+    "ccc none"
+   ],
+   "answer": 3,
+   "explain": "`key` chooses the comparison value; `default` covers empty input."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "print(sorted('banana'), sorted([3, 1, 2], reverse=True))",
+   "options": [
+    "['a', 'a', 'a', 'b', 'n', 'n'] [3, 2, 1]",
+    "1] 2, [3, 'n'] 'n', 'b', 'a', 'a', ['a',",
+    "['a', 'b', 'n'] [3, 2, 1]",
+    "['a', 'a', 'a', 'b', 'n', 'n'] [1, 2, 3]"
+   ],
+   "answer": 0,
+   "explain": "`sorted` returns a new list from any iterable."
+  },
+  {
+   "kind": "concept",
+   "q": "Which built-in safely parses a Python literal from untrusted text?",
+   "options": [
+    "compile",
+    "ast.literal_eval",
+    "eval",
+    "exec"
+   ],
+   "answer": 1,
+   "explain": "`literal_eval` accepts only literals, unlike `eval`."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "class P:\n    def __init__(self, x): self.x = x\n    def __eq__(self, o): return self.x == o.x\nprint(hash(P(1)))",
+   "options": [
+    "P needs __len__",
+    "Nothing",
+    "A class defining __eq__ without __hash__ is unhashable",
+    "hash only works on ints"
+   ],
+   "answer": 2,
+   "explain": "Python sets `__hash__` to None when `__eq__` is defined alone."
+  }
+ ]
+}

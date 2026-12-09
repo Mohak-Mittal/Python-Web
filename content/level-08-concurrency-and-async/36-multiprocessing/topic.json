@@ -1,0 +1,37 @@
+{
+ "n": 36,
+ "name": "Multiprocessing",
+ "title": "36 - Multiprocessing",
+ "intro": "Processes, inter-process communication, shared state, pools and start methods.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-multiprocessing.md",
+    "02-multiprocessing-module.md",
+    "03-process-creation.md",
+    "04-process-execution.md",
+    "05-joining-processes.md",
+    "06-process-termination.md",
+    "07-inter-process-communication.md",
+    "08-pipes.md",
+    "09-queues.md",
+    "10-shared-memory.md",
+    "11-shared-values.md",
+    "12-shared-arrays.md",
+    "13-managers.md",
+    "14-process-pools.md",
+    "15-processpoolexecutor.md",
+    "16-process-synchronization.md",
+    "17-process-locks.md",
+    "18-process-semaphores.md",
+    "19-start-methods.md",
+    "20-spawn.md",
+    "21-fork.md",
+    "22-forkserver.md",
+    "23-pickling-in-multiprocessing.md",
+    "24-ipc.md"
+   ]
+  }
+ ]
+}

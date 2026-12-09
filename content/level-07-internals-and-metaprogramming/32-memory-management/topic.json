@@ -1,0 +1,40 @@
+{
+ "n": 32,
+ "name": "Memory Management",
+ "title": "32 - Memory Management",
+ "intro": "Reference counting, garbage collection, weak references, interning and memory tools.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-python-memory-management.md",
+    "02-stack-and-heap-concepts.md",
+    "03-object-allocation.md",
+    "04-object-deallocation.md",
+    "05-reference-counting.md",
+    "06-reference-cycles.md",
+    "07-garbage-collection.md",
+    "08-generational-garbage-collection.md",
+    "09-gc-module.md",
+    "10-sys-getrefcount.md",
+    "11-memory-leaks.md",
+    "12-circular-references.md",
+    "13-weak-references.md",
+    "14-weakref-module.md",
+    "15-object-lifetime.md",
+    "16-memory-pools.md",
+    "17-memory-fragmentation.md",
+    "18-interning.md",
+    "19-string-interning.md",
+    "20-integer-caching.md",
+    "21-shallow-copy.md",
+    "22-deep-copy.md",
+    "23-copy-module.md",
+    "24-memory-profiling.md",
+    "25-slots.md",
+    "26-memory-efficient-data-structures.md",
+    "27-tracemalloc.md"
+   ]
+  }
+ ]
+}

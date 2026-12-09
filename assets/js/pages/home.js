@@ -34,7 +34,7 @@ export function render(view) {
   <section class="hero">
     <div class="hero-copy">
       <h1>Learn Python by <span class="hl">playing</span> with it.</h1>
-      <p class="lead">${D.totals.notes.toLocaleString()} bite-sized notes across ${D.totals.levels} worlds - from your first <code>print()</code> to decorators, generators and type hints. Run every example, beat the quizzes, and keep your streak alive.</p>
+      <p class="lead">${D.totals.notes.toLocaleString()} bite-sized notes across ${D.totals.levels} worlds - from your first <code>print()</code> to testing, security and packaging. Run every example, beat the quizzes, and keep your streak alive.</p>
       <div class="row">
         ${next ? `<a class="btn primary lg" href="#/read/${next}">${started ? "Continue learning" : "Start the quest"}</a>` : `<a class="btn primary lg" href="#/map">Pick a world</a>`}
         <a class="btn lg" href="#/map">Open the map</a>

@@ -1,0 +1,38 @@
+{
+ "n": 43,
+ "name": "Code Quality and Python Conventions",
+ "title": "43 - Code Quality and Python Conventions",
+ "intro": "PEPs, naming, readability, maintainability and quality tooling.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-pep-8.md",
+    "02-pep-20.md",
+    "03-pep-257.md",
+    "04-pep-484.md",
+    "05-pep-526.md",
+    "06-pep-585.md",
+    "07-pep-604.md",
+    "08-pep-695.md",
+    "09-pep-703.md",
+    "10-naming-conventions.md",
+    "11-code-readability.md",
+    "12-code-maintainability.md",
+    "13-dry.md",
+    "14-kiss.md",
+    "15-separation-of-concerns.md",
+    "16-modularity.md",
+    "17-refactoring.md",
+    "18-linting.md",
+    "19-formatting.md",
+    "20-static-analysis.md",
+    "21-complexity-analysis.md",
+    "22-documentation.md",
+    "23-code-review.md",
+    "24-clean-code.md",
+    "25-dependency-management.md"
+   ]
+  }
+ ]
+}

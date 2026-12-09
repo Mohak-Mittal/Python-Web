@@ -1,0 +1,53 @@
+{
+ "n": 37,
+ "name": "Asynchronous Programming",
+ "title": "37 - Asynchronous Programming",
+ "intro": "Coroutines, the event loop, tasks, async iteration and asynchronous synchronisation tools.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-synchronous-programming.md",
+    "02-asynchronous-programming.md",
+    "03-blocking-operations.md",
+    "04-non-blocking-operations.md",
+    "05-async-i-o.md",
+    "06-coroutines.md",
+    "07-async.md",
+    "08-await.md",
+    "09-async-def.md",
+    "10-asyncio.md",
+    "11-event-loops.md",
+    "12-tasks.md",
+    "13-futures.md",
+    "14-awaitables.md",
+    "15-coroutine-objects.md",
+    "16-creating-tasks.md",
+    "17-running-tasks.md",
+    "18-asyncio-run.md",
+    "19-create-task.md",
+    "20-gather.md",
+    "21-wait.md",
+    "22-taskgroup.md",
+    "23-sleep.md",
+    "24-task-cancellation.md",
+    "25-timeouts.md",
+    "26-async-iterators.md",
+    "27-async-generators.md",
+    "28-async-for.md",
+    "29-async-with.md",
+    "30-async-context-managers.md",
+    "31-async-comprehensions.md",
+    "32-async-queues.md",
+    "33-async-locks.md",
+    "34-async-semaphores.md",
+    "35-async-events.md",
+    "36-async-synchronization.md",
+    "37-blocking-code-in-threads.md",
+    "38-async-exceptions.md",
+    "39-async-resource-management.md",
+    "40-context-variables.md"
+   ]
+  }
+ ]
+}

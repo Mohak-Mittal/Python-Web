@@ -1,0 +1,37 @@
+{
+ "n": 45,
+ "name": "Security and Safe Python Programming",
+ "title": "45 - Security and Safe Python Programming",
+ "intro": "Secure coding: validation, injection, deserialisation, secrets, hashing and TLS.",
+ "groups": [
+  {
+   "name": null,
+   "notes": [
+    "01-secure-coding.md",
+    "02-input-validation.md",
+    "03-input-sanitization.md",
+    "04-path-traversal.md",
+    "05-unsafe-deserialization.md",
+    "06-pickle-security.md",
+    "07-code-injection.md",
+    "08-sql-injection.md",
+    "09-command-injection.md",
+    "10-subprocess-security.md",
+    "11-secrets-management.md",
+    "12-secrets.md",
+    "13-hashing.md",
+    "14-hashlib.md",
+    "15-hmac.md",
+    "16-hmac.md",
+    "17-cryptographic-concepts.md",
+    "18-secure-random-generation.md",
+    "19-environment-variable-security.md",
+    "20-dependency-vulnerabilities.md",
+    "21-safe-file-handling.md",
+    "22-file-permissions.md",
+    "23-tls-ssl.md",
+    "24-secure-configuration.md"
+   ]
+  }
+ ]
+}

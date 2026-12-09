@@ -1,0 +1,107 @@
+{
+ "topic": "31 - Python Object Model and Data Model",
+ "questions": [
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "a = [1]\nb = a\nc = [1]\nprint(a is b, a == c, a is c)",
+   "options": [
+    "True False False",
+    "False True False",
+    "False True True",
+    "True True False"
+   ],
+   "answer": 3,
+   "explain": "`is` compares identity; `==` compares value."
+  },
+  {
+   "kind": "concept",
+   "q": "What does `isinstance(True, int)` return and why?",
+   "options": [
+    "True, because bool is a subclass of int",
+    "False, because bool is separate",
+    "True, because True is a string",
+    "It raises an error"
+   ],
+   "answer": 0,
+   "explain": "`bool` inherits from `int`."
+  },
+  {
+   "kind": "output",
+   "q": "What is printed?",
+   "code": "class A:\n    x = 1\n\na = A()\na.x = 2\nprint(A.x, a.x)",
+   "options": [
+    "2 2",
+    "1 2",
+    "1 1",
+    "2 1"
+   ],
+   "answer": 1,
+   "explain": "Assigning on the instance creates an instance attribute that shadows the class one."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class Sq:\n    def __init__(self, s): self.s = s\n    @property\n    def area(self): return self.s ** 2\n\nprint(Sq(4).area)",
+   "options": [
+    "<property object>",
+    "None",
+    "16",
+    "8"
+   ],
+   "answer": 2,
+   "explain": "A property is a descriptor; accessing it calls the getter."
+  },
+  {
+   "kind": "concept",
+   "q": "What makes an object a data descriptor?",
+   "options": [
+    "It defines only __get__",
+    "It defines __init__",
+    "It is a class attribute",
+    "It defines __set__ or __delete__ (as well as __get__)"
+   ],
+   "answer": 3,
+   "explain": "Data descriptors win over instance `__dict__` in attribute lookup."
+  },
+  {
+   "kind": "output",
+   "q": "What is the output?",
+   "code": "class C:\n    def m(self): return 'hi'\n\nc = C()\nf = c.m\nprint(f(), f.__self__ is c)",
+   "options": [
+    "hi True",
+    "True hi",
+    "hi False",
+    "TypeError"
+   ],
+   "answer": 0,
+   "explain": "Accessing a method on an instance gives a bound method that remembers `self`."
+  },
+  {
+   "kind": "output",
+   "q": "What does this print?",
+   "code": "class T:\n    def __len__(self): return 7\n\nprint(len(T()), bool(T()))",
+   "options": [
+    "7 False",
+    "7 True",
+    "1 True",
+    "True 7"
+   ],
+   "answer": 1,
+   "explain": "`len()` calls `__len__`; truthiness uses it too when `__bool__` is missing."
+  },
+  {
+   "kind": "bug",
+   "q": "What is the bug?",
+   "code": "class P:\n    def __init__(self, x): self.x = x\n    def __eq__(self, o): return self.x == o.x\n\nprint({P(1), P(1)})",
+   "options": [
+    "P needs __len__",
+    "Nothing",
+    "Defining __eq__ without __hash__ makes P unhashable",
+    "Sets can't hold objects"
+   ],
+   "answer": 2,
+   "explain": "A class that defines `__eq__` gets `__hash__ = None` unless you define it."
+  }
+ ]
+}

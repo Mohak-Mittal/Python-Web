@@ -1,0 +1,16 @@
+{
+ "n": 9,
+ "name": "Standard Library",
+ "fullName": "Level 09 - Standard Library",
+ "emoji": "📚",
+ "world": "Batteries Bazaar",
+ "color": "#2dd4bf",
+ "tagline": "Every built-in function plus the 'batteries included' standard library.",
+ "overview": "Know the built-in functions and survey the standard library so you rarely reach for third-party code unnecessarily.",
+ "objectives": [
+  "Know every built-in function, constant and type",
+  "Recognise what each standard-library module offers",
+  "Read the official documentation effectively"
+ ],
+ "prerequisites": "Completion of Level 08 - Concurrency and Asynchronous Python."
+}
